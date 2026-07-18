@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<title>Employee Corrective Action Notice — Haidilao</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans SC", "PingFang TC", "PingFang SC", "Microsoft YaHei", "微软雅黑", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;font-size:14px;color:#1a1a1a;background:#f0f2f5;min-height:100vh}
+.shell{max-width:680px;margin:0 auto;padding:24px 16px 48px}
+.card{background:#fff;border-radius:10px;border:1px solid #ddd;padding:28px 32px}
+h1{font-size:15px;font-weight:bold;text-align:center;margin-bottom:3px}
+.subtitle{font-size:10.5px;color:#777;text-align:center;margin-bottom:18px;line-height:1.6}
+.prog-bar{display:flex;gap:3px;margin-bottom:24px}
+.prog-dot{flex:1;height:4px;border-radius:2px;background:#ddd;transition:background .3s}
+.prog-dot.done{background:#1D9E75}.prog-dot.active{background:#1F3864}
+.step{display:none}.step.active{display:block}
+.step-label{font-size:11px;color:#999;margin-bottom:3px}
+.step-title{font-size:18px;font-weight:bold;color:#1F3864;margin-bottom:20px}
+.q-block{margin-bottom:18px}
+.q-label{font-size:13px;font-weight:bold;color:#1F3864;margin-bottom:6px}
+input[type=text],input[type=date],select,textarea{width:100%;border:1px solid #ccc;border-radius:6px;padding:9px 11px;font-size:13px;font-family:"Noto Sans SC", "PingFang TC", "PingFang SC", "Microsoft YaHei", "微软雅黑", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;color:#1a1a1a;background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#1F3864;box-shadow:0 0 0 2px rgba(31,56,100,.1)}
+textarea{resize:vertical;min-height:72px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk-group{display:flex;flex-wrap:wrap;gap:8px}
+.chk-lbl{display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #ccc;border-radius:6px;cursor:pointer;font-size:12.5px;background:#fff;user-select:none}
+.chk-lbl:hover{border-color:#1F3864;background:#f0f4fa}
+.chk-lbl input{width:auto;accent-color:#1F3864;cursor:pointer}
+.chk-wide{flex:1 1 100%}
+.reveal{display:none;margin-top:12px;padding:14px;background:#f7f9fc;border-left:3px solid #1F3864;border-radius:0 6px 6px 0}
+.reveal.on{display:block}
+.notice{background:#FFF3CD;border:1px solid #e6b800;border-radius:6px;padding:10px 14px;font-size:11.5px;color:#7d4e00;margin-bottom:14px;line-height:1.6}
+.notice.green{background:#e8f5e9;border-color:#388e3c;color:#1b5e20}
+.notice.blue{background:#e3f0fb;border-color:#378ADD;color:#1F3864}
+.notice.red{background:#ffe0e0;border-color:#c00;color:#c00}
+.divider{border:none;border-top:1px solid #eee;margin:18px 0}
+.sig-wrap{border:1px solid #ccc;border-radius:6px;overflow:hidden}
+canvas.sig{display:block;width:100%;height:80px;cursor:crosshair;background:#fff;touch-action:none}
+.sig-footer{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;background:#f9f9f9;border-top:1px solid #eee}
+.sig-footer span{font-size:11px;color:#999}
+.sig-footer button{font-size:11px;padding:3px 10px;cursor:pointer;border:1px solid #bbb;background:#fff;border-radius:4px}
+.btn-row{display:flex;gap:10px;justify-content:space-between;margin-top:24px}
+button.btn{padding:10px 24px;border-radius:6px;font-size:13px;cursor:pointer;font-family:inherit;border:1px solid #bbb;background:#fff;color:#1a1a1a;font-weight:bold}
+button.btn:hover{background:#f5f5f5}
+button.btn.primary{background:#1F3864;color:#fff;border-color:#1F3864}
+button.btn.primary:hover{background:#163059}
+button.btn.success{background:#1D9E75;color:#fff;border-color:#1D9E75}
+@media print{
+  body{background:#fff;font-size:10.5px}
+  .shell{display:none!important}
+  #print-area{display:block!important}
+  table{width:100%;border-collapse:collapse;margin-bottom:8px}
+  th{background:#1F3864;color:#fff;padding:5px 8px;text-align:left;font-size:10.5px}
+  td{border:1px solid #bbb;padding:4px 8px;vertical-align:top;font-size:10.5px}
+  .ptd-lbl{background:#EBF0FA;font-weight:bold;color:#1F3864;width:32%}
+  .pfoot{font-size:9px;color:#c00;margin-top:6px}
+  .pfoot2{font-size:9px;color:#555;margin-top:2px;text-align:right}
+}
+#print-area{display:none}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<div class="shell"><div class="card">
+<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUUAAABeCAYAAAC0EgaxAAAKMWlDQ1BJQ0MgUHJvZmlsZQAAeJydlndUU9kWh8+9N71QkhCKlNBraFICSA29SJEuKjEJEErAkAAiNkRUcERRkaYIMijggKNDkbEiioUBUbHrBBlE1HFwFBuWSWStGd+8ee/Nm98f935rn73P3Wfvfda6AJD8gwXCTFgJgAyhWBTh58WIjYtnYAcBDPAAA2wA4HCzs0IW+EYCmQJ82IxsmRP4F726DiD5+yrTP4zBAP+flLlZIjEAUJiM5/L42VwZF8k4PVecJbdPyZi2NE3OMErOIlmCMlaTc/IsW3z2mWUPOfMyhDwZy3PO4mXw5Nwn4405Er6MkWAZF+cI+LkyviZjg3RJhkDGb+SxGXxONgAoktwu5nNTZGwtY5IoMoIt43kA4EjJX/DSL1jMzxPLD8XOzFouEiSniBkmXFOGjZMTi+HPz03ni8XMMA43jSPiMdiZGVkc4XIAZs/8WRR5bRmyIjvYODk4MG0tbb4o1H9d/JuS93aWXoR/7hlEH/jD9ld+mQ0AsKZltdn6h21pFQBd6wFQu/2HzWAvAIqyvnUOfXEeunxeUsTiLGcrq9zcXEsBn2spL+jv+p8Of0NffM9Svt3v5WF485M4knQxQ143bmZ6pkTEyM7icPkM5p+H+B8H/nUeFhH8JL6IL5RFRMumTCBMlrVbyBOIBZlChkD4n5r4D8P+pNm5lona+BHQllgCpSEaQH4eACgqESAJe2Qr0O99C8ZHA/nNi9GZmJ37z4L+fVe4TP7IFiR/jmNHRDK4ElHO7Jr8WgI0IABFQAPqQBvoAxPABLbAEbgAD+ADAkEoiARxYDHgghSQAUQgFxSAtaAYlIKtYCeoBnWgETSDNnAYdIFj4DQ4By6By2AE3AFSMA6egCnwCsxAEISFyBAVUod0IEPIHLKFWJAb5AMFQxFQHJQIJUNCSAIVQOugUqgcqobqoWboW+godBq6AA1Dt6BRaBL6FXoHIzAJpsFasBFsBbNgTzgIjoQXwcnwMjgfLoK3wJVwA3wQ7oRPw5fgEVgKP4GnEYAQETqiizARFsJGQpF4JAkRIauQEqQCaUDakB6kH7mKSJGnyFsUBkVFMVBMlAvKHxWF4qKWoVahNqOqUQdQnag+1FXUKGoK9RFNRmuizdHO6AB0LDoZnYsuRlegm9Ad6LPoEfQ4+hUGg6FjjDGOGH9MHCYVswKzGbMb0445hRnGjGGmsVisOtYc64oNxXKwYmwxtgp7EHsSewU7jn2DI+J0cLY4X1w8TogrxFXgWnAncFdwE7gZvBLeEO+MD8Xz8MvxZfhGfA9+CD+OnyEoE4wJroRIQiphLaGS0EY4S7hLeEEkEvWITsRwooC4hlhJPEQ8TxwlviVRSGYkNimBJCFtIe0nnSLdIr0gk8lGZA9yPFlM3kJuJp8h3ye/UaAqWCoEKPAUVivUKHQqXFF4pohXNFT0VFysmK9YoXhEcUjxqRJeyUiJrcRRWqVUo3RU6YbStDJV2UY5VDlDebNyi/IF5UcULMWI4kPhUYoo+yhnKGNUhKpPZVO51HXURupZ6jgNQzOmBdBSaaW0b2iDtCkVioqdSrRKnkqNynEVKR2hG9ED6On0Mvph+nX6O1UtVU9Vvuom1TbVK6qv1eaoeajx1UrU2tVG1N6pM9R91NPUt6l3qd/TQGmYaYRr5Grs0Tir8XQObY7LHO6ckjmH59zWhDXNNCM0V2ju0xzQnNbS1vLTytKq0jqj9VSbru2hnaq9Q/uE9qQOVcdNR6CzQ+ekzmOGCsOTkc6oZPQxpnQ1df11Jbr1uoO6M3rGelF6hXrtevf0Cfos/ST9Hfq9+lMGOgYhBgUGrQa3DfGGLMMUw12G/YavjYyNYow2GHUZPTJWMw4wzjduNb5rQjZxN1lm0mByzRRjyjJNM91tetkMNrM3SzGrMRsyh80dzAXmu82HLdAWThZCiwaLG0wS05OZw2xljlrSLYMtCy27LJ9ZGVjFW22z6rf6aG1vnW7daH3HhmITaFNo02Pzq62ZLde2xvbaXPJc37mr53bPfW5nbse322N3055qH2K/wb7X/oODo4PIoc1h0tHAMdGx1vEGi8YKY21mnXdCO3k5rXY65vTW2cFZ7HzY+RcXpkuaS4vLo3nG8/jzGueNueq5clzrXaVuDLdEt71uUnddd457g/sDD30PnkeTx4SnqWeq50HPZ17WXiKvDq/XbGf2SvYpb8Tbz7vEe9CH4hPlU+1z31fPN9m31XfKz95vhd8pf7R/kP82/xsBWgHcgOaAqUDHwJWBfUGkoAVB1UEPgs2CRcE9IXBIYMj2kLvzDecL53eFgtCA0O2h98KMw5aFfR+OCQ8Lrwl/GGETURDRv4C6YMmClgWvIr0iyyLvRJlESaJ6oxWjE6Kbo1/HeMeUx0hjrWJXxl6K04gTxHXHY+Oj45vipxf6LNy5cDzBPqE44foi40V5iy4s1licvvj4EsUlnCVHEtGJMYktie85oZwGzvTSgKW1S6e4bO4u7hOeB28Hb5Lvyi/nTyS5JpUnPUp2Td6ePJninlKR8lTAFlQLnqf6p9alvk4LTduf9ik9Jr09A5eRmHFUSBGmCfsytTPzMoezzLOKs6TLnJftXDYlChI1ZUPZi7K7xTTZz9SAxESyXjKa45ZTk/MmNzr3SJ5ynjBvYLnZ8k3LJ/J9879egVrBXdFboFuwtmB0pefK+lXQqqWrelfrry5aPb7Gb82BtYS1aWt/KLQuLC98uS5mXU+RVtGaorH1futbixWKRcU3NrhsqNuI2ijYOLhp7qaqTR9LeCUXS61LK0rfb+ZuvviVzVeVX33akrRlsMyhbM9WzFbh1uvb3LcdKFcuzy8f2x6yvXMHY0fJjpc7l+y8UGFXUbeLsEuyS1oZXNldZVC1tep9dUr1SI1XTXutZu2m2te7ebuv7PHY01anVVda926vYO/Ner/6zgajhop9mH05+x42Rjf2f836urlJo6m06cN+4X7pgYgDfc2Ozc0tmi1lrXCrpHXyYMLBy994f9Pdxmyrb6e3lx4ChySHHn+b+O31w0GHe4+wjrR9Z/hdbQe1o6QT6lzeOdWV0iXtjusePhp4tLfHpafje8vv9x/TPVZzXOV42QnCiaITn07mn5w+lXXq6enk02O9S3rvnIk9c60vvG/wbNDZ8+d8z53p9+w/ed71/LELzheOXmRd7LrkcKlzwH6g4wf7HzoGHQY7hxyHui87Xe4Znjd84or7ldNXva+euxZw7dLI/JHh61HXb95IuCG9ybv56Fb6ree3c27P3FlzF3235J7SvYr7mvcbfjT9sV3qID0+6j068GDBgztj3LEnP2X/9H686CH5YcWEzkTzI9tHxyZ9Jy8/Xvh4/EnWk5mnxT8r/1z7zOTZd794/DIwFTs1/lz0/NOvm1+ov9j/0u5l73TY9P1XGa9mXpe8UX9z4C3rbf+7mHcTM7nvse8rP5h+6PkY9PHup4xPn34D94Tz+6TMXDkAAB4USURBVHic7V3Ncdw4037WtXfNV3PjxdwIxI1AdASmIzAdwY4jMB3B0hEsFcFSESwngpeKYKkLb1OeiWC/A5oSB2z88W9GNp6qKYkg0AAJotFodDd+wRWjxTYCsAEQU1JIPxlHADX939CvDnA4LtQ0Dw+PHxS/XLoBHVpsQwjmFwOIANzOQPYEoIJgmFWAQzUDTQ8Pjx8YF2WKJAmmABIAb1eo8gSghGCQxQr1eXh4vDKszhRbbDcQjHCHdRihCh2DzAMc6gu2w8PD44qwGlOk5XEG4ONadTpgD6Dw0qOHh8fiTPHKmaGMJwCZZ44eHj8vFmOKtEzOAPyxVB0LYg/BHKtLN8TDw2NdLMIUW2wTAAWAmyXor4hvEMzxeOmGeHh4rINZmSJJhwWA93PSvTCeAKReavTw+DkwG1NssY0hdnNfu3SowrcAh92lG+Hh4bEsZmGKLbYZgC9z0FLgEcJrpaEfh5j+3i3Yjj2AxC+nPTx+XExmii22BebdWe68UCoII+t6RJtCCK+YmH5zeMd0eIJgjPWMND08PK4Eo5ki6Q8rzOeOVwIoAxzKGeidgZhkAmE0Pld742tnjC22KcQz9/Gq7THJCyqXkus1VBv0PkMpuQhwaDRlQgz7oNH1AamiYil5FTdVWvWdIcBhkPYj49cxhWZkiKvYBdJHmwPIaVDtME26vQFQtdheO2MMMVQnVOs3Y1ZssKyKRIeUqbuCWqUDiD6QVUt7iA1JFWKmTFfX0uDqzeasoMW2wvA9vnNh+jRB/TVTk86EHGemOBNDfASwu8SOLj14SjNihvHMcVXGSNLDP4ZsNh/WlxbbpfS/X22kCoW0Z4sNkxbRQBuFAId4bFmP2RC12OruP0e9IpO/uRgiQGMZ9G05McUZGOIJghkWI8vPBpIeO+ZYYJz08VokxmtDhXmtFG6wgPRoORH9Q4N5H+AQK6QgGXcttv85NmcwmQU4KNVfCtXJbonvdCY1zZ+G++/wIilHDnRt8fw9ukqKOcYzxAcIe7/jyPKLgJhjTB2bw32wXjNjPF66AQr8qGZb14QQQ+a8WbGuaqG6Fscb24wkUY1Zap4AfAhwuGpTFprVIgh9jytuABQkSV8NAhxyAPeXboeHh4RiAZrvAhx+sf1BM86tJEVaw4/RQz1CmK80I8qujp7UmMPdZ/sWorOTWRtFIF2hs7VAgEOK4dLm6qBbCnr8WAhwKEjlkDoUOy7SGAZGpkgmBcUI2rMul8keMsIKGzQBDrsW2xruytz3LbY7ktA8Xjnkichm11TetFHoJfe6zR2FM4TVJtZrAa3MihlJmjZqZGxUN2wkxQLuOqB7klBmQYttiRd/6n9abD+tYMbTzWaujPHPFttRRudLgia3cAna3i/c4wpg2qixhpYpttju4L6rNzdDTDAMMPFXi225tI5yAmMssMwO2SiQCUyFhTY4Wmzn7vMCK8XfXGHZ3gD4yqTpUFmmeSwAJVPsBYd1wdyDYwO1iL3BCnqGkYzxdu5lNL2LyJBNdYJhhWV3fD+22NZzPC/pc19DQGIlmL6qmDyxgYyuTDNST78ZUWYsGtUNhWeQCX2PnhLCAWPOb/p5Q1InKeaOlT5CNHRO7BRt2K+5eUOMcQM3ET1rsS1mlGYjWBhvg5co1jCB2cxEJ5qJzkUws/urCicLE7AjkxZBMJQ10GjupRhnV1oBwgGDJohck1em/6Rp05mbKMsUqUKXmIidm8zRoYwWJKmqdryzueqxRYBD5yJoK8XcQHRaulCTpmKM6VGHEJc9dOyascOyDBF4+bZiTZ7alajKpKzFdmMY22y5JUETQqy6zxjHF7YbVSpJ0apwD0vYIKrasLdR7Pd8nBPMF7xhB7czqT+22GbXaJI0xbVthVBxMozui9JmXIc1YmAmLbbXuNl0ZNJiQ5lIk15pynF0G0NdV4sBUyQp0UW0/Tb3B0FSokoiyyzJlHiRZqoW22gqcwpwOJI+5H8OxTLMIy0eYZbujlMq4PyHX5FfcIkhU4xXqPcPiIk31OTp4oFOgdNyk5aYAxoGqS/SpFfcDRqrspBwMoy1okcvxvDZ7jFkqs/1j7SkCE163I6PcZJi5lDRk2N+W6ho2kqJKc6XdzcQH24+rVnPH9tX2EtKs0iLpuWCCool0UmR/VLRZ+ZAxaTdttiGK0jqb1tsU42Z2GTb2hG+0oCYROU+zaDW/UeO6R09GZUmP/rviVYdchsL1fuaYEnxEQbVV2dF8UZKjJgG6jC7L7NBSiwsyWRztEWDHGJCsMVumWZYIWLS6pXbsDiI8XF9Es9YzUZzL5uxnrlQMGl/0BjjELuka8ZqqW3VNFRYbuPwY4vtTvZ93jkQsJLaRkDVhicbg21GSuxQjm6RBJoIMoci6bX5Rf+gKJm0ZArBFttNi23WYttAr0veaJhNn15I9Pq/dEobNSgxXBWwS3kSiFSbZ2/pvowj0evDapxOwNKWFJvn5TMN2sShcDpzY7o2qOhmlmS4fKwJT/tyNnXlGvGbzHRS2EnW3fK9cKnDwxkVhj7r8VhiZDOZwjwQ7yGWyEcyPK+k+3Xv/xDuQWcBYW7Vx9GQv9OB5736TlBviqYGcikkgaWnY6/w8o4yU7sWgKxr34DRc2K4QgrBTAR9v84U9gbKDwEOiWVea5AHDWcLeAIQmpbq5P3yN3Nr4BbI2JN9cGWMl3xnOj9cyziAS8Hoo8vpxzrPEsVzcYp3FThd7zdomIiqveT/brI0cHI5HeMLPRW95/ids8KgsdBAz/yVY7A37qyegxh1RJchhoyJk2YLEkSU306P/g5DPnIKcNhI+TIwPub9jZZk0Ho1coe8Ltgp0m2NoLnytuJ8CsclNnVSBjubvfcW9l4ePKZ6uJgiHmWK9BzmSa/pX4yckFyDzrr6/icAIo1ZWgKzNKxc7QQ4lC22H2DvihhBv8LiJiJb2gAv9d602CY2gk9fp2hrrP24hC6RZhsVc8ktykfgX3TB5SfmlELMgCeMX2blDnmTkXV4XADEeFw21NbCXzRerBDg0KiYQU+FZANlvgCHxWMR2IAmJZV0v7Oh8YYIJQ71Fg55XZAq0m1d+naK9EJVIMChJpG6wHgFrpI+g2RkHR6XQwHBGD9huKlwSUQz0dmBF0bkIBaA2HDJZqp3KeSae3c2m1rd8jl2qLR0yGsF2rVTSaqFRfkNeIbzYMlQj107XG3aSNn8ADtJO3ahPRb9OIBLxOa7QLw/F50iICZYeaDvMSLSDD1TBjzrkH8Y0LjbMbf2AQ6ZwpFjRz79zYSqd3gxb0oxVI98xnBTxFgfbXKZdMA5BS+R6T/DlSk+LmQImyjST5a6kwS8pGdTFnjpoBDj3JNK2DHFG/KsqUfUsTg4KeBKApsqjXk5KOznmjWeRQ5MK2PMhLKgW2UBftxkvb+yfvSGysVjK+1//wovk9pVRacJN/eEoSNHpVsddzpFW1/e0jKfK3YT6+PKnxx2kyP6W1vml1E55I2MOS6HL8zvNaJk0uKV26BCzKQ1K7dBFyv1oWNI9PeByXNH5a8CtLvOMcRvEO9bttW8gWD2CUfvjUVctz4qh7xWMBiN5hblQ/BMvXBoRgQ8b744Q+NNoazLY1FUTJrKAHltcIyoXrMBNOZVpm87KW0H3i30zyt5nyrsAxx2NDZjl4Jv4OBYvZAHS6pIf7JcZu4U6YVN5aQnusH0XcbKMl80sZ5XDYXXh8oXexRocuM2ReI563GFYsl2svjON0yaqYyqDRHUK7CdrB6j60yRv7oSxphK13v0pEB6vx9w/p09QPEeXJjiUjtvqSK9tCyfMGlahkquWymFm8opubGsTwXb8tHEejqEE/LVM7VhDEImrV6gnpJJSxeoxwUJk1ZZlIuYtKNr5TQhVeD1iA8q/T1FVOeW0TcAyku7sNJY/0aX3wIcBrFdSZUWQwg/nET8jDewH6SNQzutQDOnyhSmsCgfgV9615qAmTGA7xBGue979Uem+gyoLPPN5bs5eG6FJB8yaceZ2jAGG8P9ikkL+xcttlGLbSz9ZLolQ+fWxj9Zg9FlJwZP2Iytt1d/BDVDfISdmx8nGL2FkBjD0Y2bBxmER9dOlYGYZwTDscu/wv6F15b5XJAo0k2SXgzxgaaKLO8BfG+x3UMsCZS0erC2eFegsc04NZyVQg/ssgRNbXXJCrs0rmxMIdK4/KaytaFMKF3nYFwc0WOoFOJN3nkEhISwM9Q3ADFd24mIQ86knWDHFDmdeW1Zr4khnmAR7Urh59xvX92aj0hYDNT+ao58Nkecdjg65LVFokgvgbMDgGL6G8EtDP4dhifrhZr8OUbusAc4NK39ubMhpkneKZNWOZR3cZuz3YG+o19myJcwabV9cwDw32KC4TsoMGx/Ssybo6FDwqRZ6aGJmXAmW7mlP7+Mk237qXwBNUO0ZmTBy9koFUOvM3VJJwgWHcKJ5aegeQP7+In1nDXTy1UtJRMK1fQdYuv8C8RHZcsQ9xA6hq8YMpBYU66ypH8xtOpzYqp1W+IO6nOuDytD0cgif8KkFUzajSLdhJRJ49pxBuqvnLl1UqTL2I2pl+rOIAI1TGaIHXrBjrmVyQ2Avx29XhomLXIoP2WvI2TSGjme4ppINPfeYvzBSB9I0boLcMiYTtfVm42scxW0+iNfVek7zLy7OwaatssOARWTJ5auSybPW9njhOjeM3nfu3inkLTFCQ9cO/rlIqiXrUZpdUK9IUUbUkn5oxhiBwNjBIAvLba2ekauDTGXUUHvaFGHChGXuDpTJCV5jvE7gU8QH7qqQypd3VBLp/czeOtMOSFPCybUWR/fVAOsp1x+N9OPm5lPvfsq5OAnuly6rpk8N/1lJPUT965zZsMlU7XHxpyE8hTMrSfdMlGjfwOEDV0+sl6tlxcZVddQrwAnMcQOFozxDkLPuLOgI9O4Vei8I4cmakHfyWAsBThULjrFKQ0IIZhginES4B5idqxIrxGCX0LuDbNvqrmXj2iXjM0MNFSowDPEEwwSLjGRZkrl9BHlijaUug2Hlj9pD2DCupFC/1FRTx8FhgP/BtIZJKTr/Yqh1NTpwJQHmpkkPUWZDbVN5fZ5giEwyJh6qdwO+rPJHzHjUcQ0FiOIscn11w2EkffR4K5bYjieCwyXtxFTtjK1U4GUSXsEFpYUSYwvAPwL8VG6MMQHiMgk/0fL4bw3u8WKMpWBZqJI38+0a2brLjkGhSJ9ieNlOaQYf8Jio6HJIZeuv8lSGQ0yWVo8gY/3lzF5ATHJqtoGiElOJekN6ukhUqR3UtpRU1aHR4OEWUAtud1PrJtFz2OEU1MAdjvsBZN2ZNJyDJ+vNtBWoWJoFYBgirPrm8g4Oodghi47nSe8MMIkwEEVXDZRlK80bQqhZsqFdQsvBBoM8of3aSEvI9v6AeCzSe1AtmMyU/qsarsUx3CvsT2T01PN5JbgfOlvtM2j9n2SkrWSHn2vCYbj6gmWy1bKI7fNKGFS3Tum3IcAh9kPmevXG+CQQrwr+bl3FuY+Fc6/jxMYwYfo9NNd4hvItGoM31UJCKZYW9KJjTleUMEc7ZhDqWGExrYYGESiSLe1FbsG7PAysF2jL89dPyD0sLll2QQvjM6mXEb5E1UG+rA7pvVZN0CCYVBhKwmb3nE3GVhJegxT20Mf+ZqjUeIlpmFXb2PZ3o7BPEAcIVDa1jsFVHfUq98kUfeR4oWhKt+x1Oe5cyPPaRV4ecffuvc7u06RFMxjl5GVBf0Iaqt8HWJF+iwRgx19QOsxdZC+LYYYYNUYGlNA9ScQ7c8cGGK/bGQzUAJx1ENlwYAK0lmVFjQ7fbST8XyAQ0o2qLktYwtEiP7P9H9uW5dEI+t0lI7qnR1WZIZ9dMtp6uvGpVy3KWN6VurzCPOc496946xL+0UTh0yG1cFLE2O//Wb6WDXK5HsS4VXljuCZqfOBVQr6MSzP5gikg3Y8PDyuB29gz83DiXXtoTbpAIR+wKYtsSK9VhUwmOJUFnXaILbMZ+UF4eHhcRm46BRvLaNhNNL1E4T+K6a6VEvryrIdkSK91pSJFekmEx4XRJb5mpnq8/DwWAAukiJgMfBJX9RJg99wrkOKNUVrE22VUz7VW2mKRop0XRlXxJb55qzTw8NjZvxKymfb/AnsIlFEiluxppiRLtTMzbQkDcfU2Vqep2JYnstoLPN5eHhcAN3u8x52gSHiifVFmnv1hPqbMfUavDAKAB9bbH+3YIyqdnFQ1qkDs9tWa+z3ujJyXbZh1GzaMwttmQ6pWbp7Kc5NW86eecnnWxJkwxv1kgqD614Eaae1/57mBHkfbeiyot3ZFOf9kLrs3l8SFrvUg3ffMcUKdkzxdmIsQFUdT5a6vVCRXhnKOQV27UWiebAcZKkl6acJ724D+4hGHeT8m5F1L0lb90yh4f6Sz7ckIpy3vTLk38C978ciw4uL4R2tIvvWJJ9eC0MkbKB/d5Wc8EZ1Q4PUIe8zDEFNG0syoSL9aCjHee2wS24pmktpalCrPjiLQ2WZz8PjIgiGgR5khlis3KTV8SsglpEttifYSVQpxoXYijT3qok0akO5GsPZ4m2L7YaRUHMIJjcIVqBAapGnQ+mQ99ohu+0dF6ijkeqpF6jDQ0LAB5N9rQyxwYvXCodKTuh7tJSwM+J+OzJsf6S5V1vSUDHtxlCuBi9CFxSFuSYL/AwvUt/Osk22+YAfSFJcSqcl1VHgFfil/4ggiXFz4WZMRqA/jZDFGKYICEZQulQEvfH30VRY50ZnoePIwftiv4cIOCqnD6KyKNqUwl5f+bCUQ/4coPe76acZNqJiKanWPZ+UX5u3VybE+XdzHLuRwrTXmRbTHpMp2OJg2tRw44HpXzafJr/zs/aOE+nw3O9yf3S0bfvc9rk1+ZXP82svQ+mwhL5rxSE1LFFVGdUNSzobRbrRQ4T8Kj9BnOBnwr1pV7eHzDIfcIUSD32YKYSp1aDfabK4Bx/pRHZpfAdJEu7FYBxMti2232B+fynOdVp7OOz006SVQBHbsBUHWxWB4bAtopOBsZHtvaPsQhsQKc7f0Vfw7zXH+Rhk85Gbbgr+WbvgKdrIN8SAMgz7/dRim9P7lr+fzvU1hV2fy/lUz5PCse/keIoFU7kKgwaoYAhLPtXtrbHJREuxd1BHx+48b1IbevSybeNDaqM0XwJkFvIPxIermwg/AmgcA150kkYD9erjDyyoTiBf97+gDvYKiP770mJba+gUREfX1x8hokxHru28FlC4vxr6uKc3MHwPlF6D7/cbiPddTmutHcb2ncwUc4c671r7cy5Czb3GoU4OR9uMAQ4V6cJ+gxRmP8AhdFQkZw55Xeiuhdoh7w3cI5KUGDLbE8Sk1E2ESwblLR3y3rbMYUs0cQykHZw/Q4cukvfGod5rQoFhf+ietZSfla5LKALz4sXTTTdRzQJF33XtUPVdCEhMMVAf9KMCdyYGh1hzr7apiJbYnGlNaVNeotUQg3z+uZSnSD22UuIJ8xx1IOOuxfY/3U9XODgP5HoPMTn8RhF8fsNwx+7OVhJSvJ97iHBWcYBDCOCzDa0JyOjvCeJZ3kEEL/4FwO8QsQb72PUvaIDIeuguPqHqGcZMHoCQnnT9aBV9aSxIjSIzKlN/vQUT5BfDfn+E+K5i8nR7h4UPUlP03R4vUfxD8H2XAfxxBIVD/TeO+TkcHfLmTFo5sX4nyLHXLDBLvMaFkEJ8sClNDg3wPGlkGE6QsQPdPp4CKfJzoI7kPQvoWT5ADOyMnu9I92oKg9cfnDeSmmcnkXyCdGg8PcM3KV8yufHrI5WuVf0lTyRyOfkaEMF8mx6dCm4WG2Mgt+MJUlBheh554k8AhikGw9DgJjgdF8mgts1IA/UDROfcQyx7jxPqHoMC9jvOJ1zxsal9RtihFefqxApj+42JZsufkpYrsqvSZ0GAw2BCasVpkt3zNVKRsPd/JN0rFN9aLl3fvELdYixdZ4p8cvrbbqWo6PcHbvOJVilLSouxdK0STArp+qbFNlJF3k4hzlexRd5iW2tMHCqoA88eHeoBbViULmXmAjF/F31IvuCO5BPMUrox2C9JRzuID2kOHV/EpNVcRsdgJKPQ22GP4XZwmmwtUXGZyLLhSaK9cagHEEIIS58Qwu2sI1fI76XmMin6K4Joe8QUYen07i3luhhJ1yWXSdV3LFOkzN9gf85Kp3iNOI5MHjP34JXWtWUdFwUxj9yhyFK6xA7dEleJFlstU2ynRUm3hkFnaxuMxAmt+ajROdFg3NG9HSpdXxJjX5IpnsFgv/mIedxaKyzHFF1iHTSQ+k53xGkGNxH3LTS7bwF/2ld+xfo2GSXcXnZ6zc9GmyEcQ3yA0LV8wII6vx42C9EtMGSIJ4hn6jZeHuHhis2V0ZkdyoOrAnHQUArgbwd6txCMMVZIjEUrwj0llFQ40L4YyN7JZWm5vza7RAY76foRklJ8Lt2YwdB/drMcaje3m3pmdEy2jCrYOjIA9lHXXwUM/SVLxEcNqRhqaTFyaRODUHPPRZ0xoKOTFDv9nbzjZELHGNmG0M5mTr+jI+3VQRKVy9LlhCvfgWz5M7BniZGnGEyxoh3J1PoUkOsb7KZaoJauEy5TywcYlsuuiViRHmrKyBJzxGXi+qtbajv2+wb2S+eNIj3UlKml60TRjgjDcdBomSIhhbvXiZYxvhaQpPynY7GrXjYTQibtyKRFI+nLg2yn+BZ2I+mbINd1lDNQe0INjVK6ThWeWZl0/Xjh/r+T20k6SZ3Os5KuM8v+kgUmud/vFFYMMp0+jtL1rbxioefTMdVKuk4c+s7MFKmDE1M+BrcY4R52LaBZ0cZXug+rQBJXgIZJK7oPp8U2ITXH2E2KXLruPAZioh+Sq9dSivajdH3bYpuRK9uGJrsaekZRQLJjhNhMjIHnZygwfEf52EaPRM2kldSH3bOWBhq5dN31VwRo+0suJ193bUmJzsZic69S0EioHQnMz1NA33cbXd/ZSIqdiPzJJq+EGwD/41yorhn0MRSOxfYOgSQuClomy9L/HYB/yYPib/AMK7GkX2AoNdwC+Ifo/4tld4VLJu0LgO/0U/nDJt0/JAzspPvyM8hqlb2jq+hk0CTMveu/8fKsWt0ofQ+yIfMtxNhV9deDvGRW9PsNgL+IzncYrB2I18h20m8hnudf+qvVQ1v03XcM++6x6zsrpkgVFRha79viS4vts2/hNYNmtQpuO82PuHI9IoMEZusC+eO8dejDGObd3UV2f2mQm9wIT0z9iUSngD5AaR97ufyKSKHvyxMMKjAyCbId3w9QB1dOML3fbWho9zqo72wFuUf09J/K3WdFRZ1uaIzNVCeJfMWVmuIQQ3RdMp8guRAthCPco1DLTO3Y/UOGuBGEXiXByyTwBDEpFGRfWkk0IgwjYp/RJvpHWq7siH5/dn8i+hlDvw+5nlq6r3u+vMW2gRi8fSnnEUKSLCB0j3mfQCtFY6c2lr3nkCfLPQwHTzGopevGkP8IjZcZ9WUI0cYU51LwA0QfpzjXEQ/qpPFd4sWYX37WBwjvkELTlqbX73Jb+v3+n4bGUUOje54IUnxIhk5n7ZKB77tHCF509jy/qBqmA63HpxiTdobNV8McRxoynwDEBmNXjx8MNJk01/LtLgliTvWcz0o0/+mnUaCOxWHTd6MbMgNjBF6YY7GgO5wWrSYQqgGeIXp4SOh5fuWcmQ6NtwrnK4d9sMLxFraYxJ1nYowd9hBLmkGQgqXQ21BxNSB+hDC9qWdukofHq4bEEx4hlv4VXYfgl7GfKWrNVWCyyLqQ/+wjxIusIUT3emb6nf4wh+OZ0CCl7M+wdPLwcAFJgd8diz0GIs7i1WCWdTzZDhVwZzAueMJQmVpDMM3ClsjEQAH3geVxBR4ePxt6S2fbsbXHOpuUTphNuTlhKToHrHQSE5j3CcJvtnBtmIfHzwZijgnEDnaE893jPYQwUxqiJ10Ms+/4rBWOisHvqmU2dVKBcR4Ue8zkF+zh4XH9sDbetgUZgf6O9cMybeQEcufJISzhXRniCUIBHHuG6OHx82BR2yCKMJNhWV1jh9865kV6wx39xtQ9CDPl4eHxc2Bxg8kZGJQN9gEOMS2T0wl1PUAww2a2lnl4eLwqrGJFDpwxxxTTQrdz+ASh1B1rM3kPIPPM0MPDYzWm2AftAqdY5/wMFR4hNl9Up7R5eHj8hLgIU+xA0mOCl+37pXWPXTCA0nujeHh4cLgoU5RBjuIRePsmV5wg7KGq7q+XCD08PEy4KqbIgYzCNxB+k6Ehe0V/Z43q4eHh8fPg/wGsIpXSL04NtgAAAABJRU5ErkJggg==" alt="Haidilao" style="height:48px;display:block;margin:0 auto 10px">
+<h1>Employee Corrective Action Notice</h1>
+<div class="subtitle">
+  员工纠正行动通知 &nbsp;|&nbsp; Aviso de Acción Correctiva del Empleado<br>
+  <strong style="color:#c00;font-size:10px">English is the governing language. / 英文为主要语言。/ El inglés es el idioma oficial.</strong>
+</div>
+<div class="prog-bar" id="prog"></div>
+
+<!-- S0: Choose record type -->
+<div class="step active" id="s0">
+  <div class="step-title" style="margin-bottom:8px">What type of record is this?<br><span style="font-size:13px;color:#777;font-weight:normal">这是哪一种记录？/ ¿Qué tipo de registro es este?</span></div>
+  <div style="font-size:11.5px;color:#888;margin-bottom:18px">Choose the track that matches the conversation. You can't switch tracks after starting — go back to this screen to change your choice. 请选择符合本次情况的类型，开始填写后无法直接切换，需返回本页重新选择。</div>
+  <div class="q-block">
+    <label class="chk-lbl chk-wide" style="padding:14px;align-items:flex-start;gap:10px">
+      <input type="radio" name="track" value="comm" style="margin-top:3px">
+      <span>
+        <span style="font-weight:bold;font-size:13.5px;color:#1F3864">&#128172; Communication / Coaching Conversation</span><br>
+        <span style="font-size:11.5px;color:#555">沟通 / 辅导会议记录 &nbsp;|&nbsp; Conversación de Comunicación/Coaching</span><br>
+        <span style="font-size:11px;color:#888">Informal check-in, coaching, or goal-setting conversation. Not a disciplinary record. 非正式的谈话、辅导或目标设定，不属于纪律处分记录。</span>
+      </span>
+    </label>
+  </div>
+  <div class="q-block" style="margin-bottom:0">
+    <label class="chk-lbl chk-wide" style="padding:14px;align-items:flex-start;gap:10px">
+      <input type="radio" name="track" value="warn" style="margin-top:3px">
+      <span>
+        <span style="font-weight:bold;font-size:13.5px;color:#1F3864">&#9888; Formal Warning / Disciplinary Notice</span><br>
+        <span style="font-size:11.5px;color:#555">正式警告 / 纪律处分通知 &nbsp;|&nbsp; Aviso de Advertencia Formal/Acción Disciplinaria</span><br>
+        <span style="font-size:11px;color:#888">Documented misconduct requiring formal disciplinary action, from a written/verbal warning up to termination. 需正式归档处理的违规行为，从书面/口头警告到开除。</span>
+      </span>
+    </label>
+  </div>
+  <div class="btn-row"><span></span><button class="btn primary" onclick="startTrack()">Next &#8594;</button></div>
+</div>
+
+<!-- S1 Section A: Employee Information -->
+<div class="step" id="s1">
+  <div class="step-label">Step 1 of 6 — Section A</div>
+  <div class="step-title">Section A &nbsp;·&nbsp; Employee Information<br><span style="font-size:13px;color:#777;font-weight:normal">员工信息 / Información del Empleado</span></div>
+  <div class="row2">
+    <div class="q-block">
+      <div class="q-label">Store / Location <span style="font-weight:normal;font-size:11.5px;color:#888">门店 / Tienda/Ubicación</span></div>
+      <select id="outlet" onchange="toggleOutletCustom()"><option value="">— Select / 请选择 / Seleccione —</option>
+        <optgroup label="California">
+          <option>ZA8-HDL Management USA Corporation</option>
+          <option>LIK-Haidilao Catering (USA) Inc — Arcadia, CA</option>
+          <option>Y1A-Haidilao Restaurant California Inc — Irvine, CA</option>
+          <option>3TE-Haidilao Restaurant Group Inc — Cupertino, CA</option>
+          <option>JPR-Haidilao Hot Pot Industry Inc — City of Industry, CA</option>
+          <option>7ES-Haidilao Hot Pot Fremont Inc — Fremont, CA</option>
+          <option>IUG-Haidilao Hot Pot Daly City Inc — Daly City, CA</option>
+          <option>IUC-Haidilao Hot Pot San Diego Inc — San Diego, CA</option>
+        </optgroup>
+        <optgroup label="New York">
+          <option>Q9C-Haute Hotpots Corporation — Flushing, NY</option>
+        </optgroup>
+        <optgroup label="Washington">
+          <option>0SY-Haidilao Hot Pot Seattle Inc — Seattle, WA</option>
+          <option>0TU-Haidilao Hot Pot Bellevue Inc — Bellevue, WA</option>
+          <option>97A-Haidilao Hot Pot Bellevue Inc (DBA Southcenter) — Tukwila, WA</option>
+        </optgroup>
+        <optgroup label="Texas">
+          <option>RII-Haidilao Hot Pot Dallas Inc — Dallas, TX</option>
+          <option>RIQ-Haidilao Hot Pot Katy Inc — Katy, TX</option>
+        </optgroup>
+        <optgroup label="Illinois">
+          <option>RIP-Haidilao Hotpot Chicago Inc — Chicago, IL</option>
+        </optgroup>
+        <optgroup label="Arizona">
+          <option>HCA-Haidilao Hot Pot Arizona Inc — Arizona, AZ</option>
+        </optgroup>
+        <optgroup label="Georgia">
+          <option>GGC-Haidilao Hot Pot GA Inc — Atlanta, GA</option>
+        </optgroup>
+        <option value="__other__">Other / 其他 / Otro</option></select>
+      <input type="text" id="outlet-custom" placeholder="Specify / 请填写 / Especifique" style="display:none;margin-top:6px">
+    </div>
+    <div class="q-block">
+      <div class="q-label">Date <span style="font-weight:normal;font-size:11.5px;color:#888">日期 / Fecha</span></div>
+      <input type="date" id="notice-date">
+    </div>
+  </div>
+  <div class="q-block">
+    <div class="q-label">Full Name <span style="font-weight:normal;font-size:11.5px;color:#888">员工姓名 / Nombre completo</span></div>
+    <input type="text" id="empname" placeholder="Full legal name">
+  </div>
+  <div class="row2">
+    <div class="q-block">
+      <div class="q-label">Employee No. <span style="font-weight:normal;font-size:11.5px;color:#888">员工编号 / No. de empleado</span></div>
+      <input type="text" id="empno" placeholder="ADP #">
+    </div>
+    <div class="q-block">
+      <div class="q-label">Position <span style="font-weight:normal;font-size:11.5px;color:#888">职位 / Puesto</span></div>
+      <select id="position" onchange="togglePositionCustom()">
+        <option value="">— Select / 请选择 / Seleccione —</option>
+          <optgroup label="To-go / 外带">
+            <option>9000-To-go / 外带 / Para llevar</option>
+            <option>9001-Catering / 外烩团餐 / Catering</option>
+          </optgroup>
+          <optgroup label="Office / 办公室">
+            <option>9100-Office / 办公室 / Oficina</option>
+          </optgroup>
+          <optgroup label="Administrative &amp; Management / 行政与管理">
+            <option>Administrative Assistant / 行政助理（文员）/ Asistente Administrativo</option>
+            <option>Storage Keeper / 库管 / Encargado de Almacen</option>
+            <option>FOH Manager / 前堂经理 / Gerente de Salon</option>
+            <option>BOH Manager / 后堂经理 / Gerente de Cocina</option>
+            <option>Shift Manager / 值班经理 / Gerente de Turno</option>
+          </optgroup>
+          <optgroup label="Server / 服务员">
+            <option>9200-Server / 服务员 / Mesero/a</option>
+            <option>9201-Server Lead / 服务担当 / Lider de meseros</option>
+          </optgroup>
+          <optgroup label="Front Desk / 门迎">
+            <option>9300-Front Desk / 门迎 / Recepcion</option>
+            <option>9301-Host Server / 门迎服务员 / Anfitrion/Recepcionista</option>
+            <option>9302-Greeter / 门迎 / Anfitrion de bienvenida</option>
+            <option>9304-Host Lead / 门迎担当 / Lider de anfitriones</option>
+          </optgroup>
+          <optgroup label="Kitchen / 厨房">
+            <option>9400-Kitchen-Cook / 厨房-厨师 / Cocina-Cocinero</option>
+            <option>9401-Kitchen-Prep / 厨房-配菜 / Cocina-Preparacion</option>
+            <option>9402-Kitchen-Meat / 厨房-切肉 / Cocina-Carnes</option>
+            <option>9403-Kitchen-Window / 厨房-出品传菜口 / Cocina-Ventanilla</option>
+            <option>9404-Kitchen-Fruit / 厨房-水果 / Cocina-Frutas</option>
+            <option>9405-Kitchen-Soup / 厨房-汤锅 / Cocina-Sopas</option>
+            <option>9408-Kitchen-Seafood / 厨房-海鲜 / Cocina-Mariscos</option>
+            <option>9409-Kitchen Lead / 厨房担当 / Lider de cocina</option>
+            <option>9410-Kitchen-Appetizer / 厨房-小吃 / Cocina-Entradas</option>
+            <option>9411-Kitchen-Initial Prep / 厨房-初加工 / Cocina-Prep inicial</option>
+          </optgroup>
+          <optgroup label="Custodian / 保洁员">
+            <option>9500-Custodian / 保洁员 / Conserje</option>
+            <option>9501-Custodian Lead / 保洁担当 / Lider de conserjes</option>
+          </optgroup>
+          <optgroup label="Sauce Bar / 调料台">
+            <option>9502-Sauce Bar / 调料台 / Barra de salsas</option>
+          </optgroup>
+          <optgroup label="Busser / 传菜员">
+            <option>9600-Busser / 传菜员收台员 / Ayudante de meseros</option>
+            <option>9601-Busser Lead / 传菜担当 / Lider de ayudantes</option>
+          </optgroup>
+          <optgroup label="Training / 培训">
+            <option>9700-Training / 培训 / Capacitacion</option>
+            <option>BOH Trainee / 后堂培训 / Aprendiz BOH</option>
+            <option>FOH Trainee / 前堂培训 / Aprendiz FOH</option>
+          </optgroup>
+          <optgroup label="Bar / 吧台">
+            <option>9800-Bar / 吧台 / Bar</option>
+            <option>9801-Bar Lead / 吧台担当 / Lider de bar</option>
+          </optgroup>
+          <optgroup label="Noodle / 捞面">
+            <option>9900-Noodle Server / 捞面 / Mesero de fideos</option>
+            <option>9901-Face Changer / 变脸 / Cambia caras</option>
+            <option>9902-Substitute / 换休 / Sustituto</option>
+          </optgroup>
+          <optgroup label="Dishwasher / 洗碗工">
+            <option>10000-Dishwasher / 洗碗工 / Lavaplatos</option>
+          </optgroup>
+          <option value="__other__">Other / 其他 / Otro (specify below)</option>
+      </select>
+      <input type="text" id="position-custom" placeholder="Specify / 请填写 / Especifique" style="display:none;margin-top:6px">
+    </div>
+  </div>
+  <div class="q-block" style="margin-bottom:0">
+    <div class="q-label">Supervisor <span style="font-weight:normal;font-size:11.5px;color:#888">主管 / Supervisor</span></div>
+    <input type="text" id="supervisor" placeholder="Name">
+  </div>
+  <div class="btn-row"><button class="btn" onclick="backToStep0()">&#8592; Change Record Type</button><button class="btn primary" onclick="goTo(2)">Next &#8594;</button></div>
+</div>
+
+<!-- S2 Section B: Nature of the Issue -->
+<div class="step" id="s2">
+  <div class="step-label">Step 2 of 6 — Section B</div>
+  <div class="step-title">Section B &nbsp;·&nbsp; Nature of the Issue<br><span style="font-size:13px;color:#777;font-weight:normal">问题性质 / Naturaleza del Problema</span></div>
+  <div class="notice blue" style="font-size:11px">
+    The above-named employee has shown the following issue(s) in a matter warranting formal documentation. Checking a box below identifies the type of issue only; the level of formal action taken (warning up to termination) is decided in Section C.<br>
+    以上员工出现了以下问题，需要正式归档处理。勾选以下选项仅代表问题类型；正式处理的严重程度（警告到开除）将在第三部分决定。<br>
+    <span style="font-style:italic">El empleado antes mencionado ha mostrado el/los siguiente(s) problema(s) que amerita(n) documentación formal. Marcar una casilla solo identifica el tipo de problema; el nivel de acción formal (advertencia hasta despido) se decide en la Sección C.</span>
+  </div>
+  <div class="q-block">
+    <div class="q-label">Type of Issue (select all that apply) <span style="font-weight:normal;font-size:11.5px;color:#888">问题类型（可复选）/ Tipo de problema (puede seleccionar varios)</span></div>
+    <div class="chk-group" id="nm-group"></div>
+    <div class="reveal" id="reveal-nm-other">
+      <input type="text" id="nm-other-text" placeholder="Please specify / 请解释 / Especifique">
+    </div>
+    <div id="policy-ref-box" style="display:none;margin-top:14px;padding:14px;background:#f7f9fc;border-left:3px solid #1F3864;border-radius:0 6px 6px 0"></div>
+  </div>
+  <div class="q-block" style="margin-bottom:0">
+    <div class="q-label">Description of Facts <span style="font-weight:normal;font-size:11.5px;color:#888">事实具体描述 / Descripción de los hechos</span></div>
+    <div style="font-size:11px;color:#888;margin-bottom:6px">Specify the incident, location, occurred date and time, etc. 描述事件，地点，发生日期与时间等。/ Especifique el incidente, lugar, fecha y hora, etc.</div>
+    <textarea id="misconduct-desc" style="min-height:110px" placeholder="Describe what happened..."></textarea>
+  </div>
+  <div class="btn-row"><button class="btn" onclick="goTo(1)">&#8592; Back</button><button class="btn primary" onclick="goTo(3)">Next &#8594;</button></div>
+</div>
+
+<!-- S3 Section C: Disciplinary Action Taken -->
+<div class="step" id="s3">
+  <div class="step-label">Step 3 of 6 — Section C</div>
+  <div class="step-title">Section C &nbsp;·&nbsp; Disciplinary Action Taken<br><span style="font-size:13px;color:#777;font-weight:normal">惩罚处理决定 / Acción Disciplinaria Tomada</span></div>
+  <div class="q-block">
+    <div class="q-label">Action Taken <span style="font-weight:normal;font-size:11.5px;color:#888">处理决定 / Acción tomada</span></div>
+    <div class="chk-group">
+      <label class="chk-lbl"><input type="radio" name="action" value="warning" onchange="refreshAction()"> Warning / 警告 / Advertencia</label>
+      <label class="chk-lbl"><input type="radio" name="action" value="suspension" onchange="refreshAction()"> Suspension / 降级 / 停职 / Suspensión</label>
+      <label class="chk-lbl"><input type="radio" name="action" value="other" onchange="refreshAction()"> Other / 其余 / Otra acción</label>
+      <label class="chk-lbl"><input type="radio" name="action" value="dismissal" onchange="refreshAction()"> Dismissal / 开除 / Despido</label>
+    </div>
+  </div>
+  <div class="reveal" id="reveal-warning">
+    <div class="q-label" style="font-size:12px">Warning No. <span style="font-weight:normal;font-size:11px;color:#888">第几次警告 / Número de advertencia</span></div>
+    <input type="text" id="warning-no" placeholder="e.g. 1, 2, 3..." style="max-width:160px">
+    <div class="q-label" style="font-size:12px;margin-top:14px">Warning Type <span style="font-weight:normal;font-size:11px;color:#888">警告方式 / Tipo de advertencia</span></div>
+    <div class="chk-group">
+      <label class="chk-lbl"><input type="radio" name="warn-type" value="Written"> Written / 书面 / Escrita</label>
+      <label class="chk-lbl"><input type="radio" name="warn-type" value="Verbal"> Verbal / 口头 / Verbal</label>
+    </div>
+  </div>
+  <div class="reveal" id="reveal-suspension">
+    <div class="q-label" style="font-size:12px">Suspension Length (Days) <span style="font-weight:normal;font-size:11px;color:#888">停职天数 / Días de suspensión</span></div>
+    <input type="text" id="suspension-days" placeholder="e.g. 3">
+  </div>
+  <div class="reveal" id="reveal-action-other">
+    <div class="q-label" style="font-size:12px">Please Specify <span style="font-weight:normal;font-size:11px;color:#888">请注明 / Especifique</span></div>
+    <input type="text" id="action-other-text" placeholder="Specify other action">
+  </div>
+  <div class="reveal" id="reveal-dismissal">
+    <div class="q-label" style="font-size:12px">Effective Date <span style="font-weight:normal;font-size:11px;color:#888">生效日期 / Vigente a partir de</span></div>
+    <input type="date" id="dismissal-date">
+  </div>
+  <div class="btn-row"><button class="btn" onclick="goTo(2)">&#8592; Back</button><button class="btn primary" onclick="goTo(4)">Next &#8594;</button></div>
+</div>
+
+<!-- S4 Section D: Investigation and Endorsement -->
+<div class="step" id="s4">
+  <div class="step-label">Step 4 of 6 — Section D</div>
+  <div class="step-title">Section D &nbsp;·&nbsp; Investigation and Endorsement<br><span style="font-size:13px;color:#777;font-weight:normal">经理调查及审核 / Investigación y Aprobación</span></div>
+  <div class="notice" style="margin-bottom:16px">
+    Please sign in the boxes below using your mouse or touchscreen. The Witness may be an admin assistant or HR staff member present for this notice. / 请使用鼠标或触控屏手写签名。见证人可以是行政助理或人事人员。/ Por favor firme en los recuadros con el ratón o pantalla táctil. El testigo puede ser un asistente administrativo o personal de RRHH.
+  </div>
+  <div id="sig-fields-endorse"></div>
+  <div class="btn-row"><button class="btn" onclick="goTo(3)">&#8592; Back</button><button class="btn primary" onclick="goTo(5)">Next &#8594;</button></div>
+</div>
+
+<!-- S5 Section E: Acknowledgement -->
+<div class="step" id="s5">
+  <div class="step-label">Step 5 of 6 — Section E</div>
+  <div class="step-title">Section E &nbsp;·&nbsp; Acknowledgement<br><span style="font-size:13px;color:#777;font-weight:normal">员工确认 / Reconocimiento</span></div>
+  <div class="notice blue" style="font-size:11px">
+    The employee's signature below acknowledges receipt of this Notice — it does not necessarily mean agreement with its contents. Additional comments (if any):<br>
+    以下员工签名仅代表收到此通知，不代表同意通知内容。其余意见：<br>
+    <span style="font-style:italic">La firma del empleado a continuación reconoce la recepción de este Aviso — no implica necesariamente estar de acuerdo con su contenido. Comentarios adicionales (si corresponde):</span>
+  </div>
+  <div class="q-block">
+    <div class="q-label">Additional Comments <span style="font-weight:normal;font-size:11.5px;color:#888">其余意见 / Comentarios adicionales</span></div>
+    <textarea id="emp-comments" placeholder="Optional"></textarea>
+  </div>
+  <hr class="divider">
+  <div id="sig-fields-emp"></div>
+  <div class="btn-row"><button class="btn" onclick="goTo(4)">&#8592; Back</button><button class="btn primary" onclick="goTo(6)">Preview &amp; Print &#8594;</button></div>
+</div>
+
+<!-- S6 Preview & Print -->
+<div class="step" id="s6">
+  <div class="step-label">Step 6 of 6</div>
+  <div class="step-title">Preview &amp; Print / 预览并列印 / Vista Previa e Imprimir</div>
+  <div class="q-block" style="background:#f7f9fc;border-radius:8px;padding:14px;margin-bottom:14px;border:1px solid #ddd">
+    <div class="q-label" style="font-size:12px;margin-bottom:8px">HR Use Only <span style="font-weight:normal;font-size:11px;color:#888">人力资源专用 / Uso Exclusivo de RRHH</span></div>
+    <label class="chk-lbl chk-wide" style="align-items:flex-start;gap:8px">
+      <input type="checkbox" id="hr-emp-refused" style="margin-top:3px" onchange="toggleHRRefusal()">
+      <span style="font-size:12px">Employee refused to sign (check only if applicable) — replaces the employee's signature line with a documented refusal, confirmed by the Witness signature in Section D.<br>
+      <span style="color:#888;font-size:11px">员工拒绝签署（如适用请勾选）——将以拒签记录取代员工签名列，并由第四部分见证人签名确认。</span></span>
+    </label>
+    <div class="reveal" id="reveal-hr-refusal-notes" style="margin-top:10px">
+      <input type="text" id="hr-refusal-notes" placeholder="Notes on refusal (optional) / 拒签备注（可选）" oninput="buildPreview()">
+    </div>
+  </div>
+  <div id="preview-area" style="border:1px solid #ddd;border-radius:8px;padding:18px;background:#fafafa;margin-bottom:14px;font-size:12.5px"></div>
+  <p style="font-size:11px;color:#888;margin-bottom:14px">After printing, submit to HR for filing in the employee's Personnel Record. / 列印后提交人事部归档于员工人事档案。/ Después de imprimir, envíe a RRHH para archivar en el expediente personal.</p>
+  <div class="btn-row">
+    <button class="btn" onclick="goTo(5)">&#8592; Back</button>
+    <button class="btn success" onclick="safePrint()">&#128424; Print</button>
+  </div>
+</div>
+
+<!-- C1: Communication track - Meeting Info -->
+<div class="step" id="c1">
+  <div class="step-label">Step 1 of 3</div>
+  <div class="step-title">Meeting Info<br><span style="font-size:13px;color:#777;font-weight:normal">会议信息 / Información de la Reunión</span></div>
+  <div class="row2">
+    <div class="q-block">
+      <div class="q-label">Store Name <span style="font-weight:normal;font-size:11.5px;color:#888">门店名称 / Nombre de la Tienda</span></div>
+      <select id="comm-outlet" onchange="toggleCommOutletCustom()"><option value="">— Select / 请选择 / Seleccione —</option>
+        <optgroup label="California">
+          <option>ZA8-HDL Management USA Corporation</option>
+          <option>LIK-Haidilao Catering (USA) Inc — Arcadia, CA</option>
+          <option>Y1A-Haidilao Restaurant California Inc — Irvine, CA</option>
+          <option>3TE-Haidilao Restaurant Group Inc — Cupertino, CA</option>
+          <option>JPR-Haidilao Hot Pot Industry Inc — City of Industry, CA</option>
+          <option>7ES-Haidilao Hot Pot Fremont Inc — Fremont, CA</option>
+          <option>IUG-Haidilao Hot Pot Daly City Inc — Daly City, CA</option>
+          <option>IUC-Haidilao Hot Pot San Diego Inc — San Diego, CA</option>
+        </optgroup>
+        <optgroup label="New York">
+          <option>Q9C-Haute Hotpots Corporation — Flushing, NY</option>
+        </optgroup>
+        <optgroup label="Washington">
+          <option>0SY-Haidilao Hot Pot Seattle Inc — Seattle, WA</option>
+          <option>0TU-Haidilao Hot Pot Bellevue Inc — Bellevue, WA</option>
+          <option>97A-Haidilao Hot Pot Bellevue Inc (DBA Southcenter) — Tukwila, WA</option>
+        </optgroup>
+        <optgroup label="Texas">
+          <option>RII-Haidilao Hot Pot Dallas Inc — Dallas, TX</option>
+          <option>RIQ-Haidilao Hot Pot Katy Inc — Katy, TX</option>
+        </optgroup>
+        <optgroup label="Illinois">
+          <option>RIP-Haidilao Hotpot Chicago Inc — Chicago, IL</option>
+        </optgroup>
+        <optgroup label="Arizona">
+          <option>HCA-Haidilao Hot Pot Arizona Inc — Arizona, AZ</option>
+        </optgroup>
+        <optgroup label="Georgia">
+          <option>GGC-Haidilao Hot Pot GA Inc — Atlanta, GA</option>
+        </optgroup>
+        <option value="__other__">Other / 其他 / Otro</option></select>
+      <input type="text" id="comm-outlet-custom" placeholder="Specify / 请填写 / Especifique" style="display:none;margin-top:6px">
+    </div>
+    <div class="q-block">
+      <div class="q-label">Date / Time <span style="font-weight:normal;font-size:11.5px;color:#888">日期/时间 / Fecha/Hora</span></div>
+      <div class="row2" style="gap:8px">
+        <input type="date" id="comm-date">
+        <input type="time" id="comm-time">
+      </div>
+    </div>
+  </div>
+  <div class="q-block">
+    <div class="q-label">Meeting Topic(s) <span style="font-weight:normal;font-size:11.5px;color:#888">会议主题（可多选）/ Tema(s) de la Reunión</span></div>
+    <div style="font-size:11px;color:#888;margin-bottom:6px">A meeting can cover more than one issue — add a topic for each. 一次会议可以涉及多个问题，请为每个问题新增一项。</div>
+    <div id="comm-topics"></div>
+    <button class="btn no-print" style="font-size:12px;margin-top:4px" onclick="addCommTopicPoint()">+ Add Topic / 新增主题 / Agregar tema</button>
+  </div>
+  <div class="q-block">
+    <div class="q-label">Description <span style="font-weight:normal;font-size:11.5px;color:#888">会议内容说明 / Descripción</span></div>
+    <textarea id="comm-topic-desc" style="min-height:90px" placeholder="Briefly describe what was discussed for the topic(s) above..."></textarea>
+  </div>
+  <div class="row2">
+    <div class="q-block">
+      <div class="q-label">Employee Name <span style="font-weight:normal;font-size:11.5px;color:#888">员工姓名 / Nombre del Empleado</span></div>
+      <input type="text" id="comm-empname" placeholder="Full legal name">
+    </div>
+    <div class="q-block">
+      <div class="q-label">Manager Name <span style="font-weight:normal;font-size:11.5px;color:#888">主管姓名 / Nombre del Gerente</span></div>
+      <input type="text" id="comm-mgrname" placeholder="Full name">
+    </div>
+  </div>
+  <div class="btn-row"><button class="btn" onclick="backToStep0()">&#8592; Change Record Type</button><button class="btn primary" onclick="commGoTo(2)">Next &#8594;</button></div>
+</div>
+
+<!-- C2: Communication track - Signatures -->
+<div class="step" id="c2">
+  <div class="step-label">Step 2 of 3</div>
+  <div class="step-title">Signatures<br><span style="font-size:13px;color:#777;font-weight:normal">签名 / Firmas</span></div>
+  <div class="notice" style="margin-bottom:16px">
+    Please sign in the boxes below using your mouse or touchscreen. / 请使用鼠标或触控屏手写签名。/ Por favor firme en los recuadros con el ratón o pantalla táctil.
+  </div>
+  <div id="sig-fields-comm"></div>
+  <div class="btn-row"><button class="btn" onclick="commGoTo(1)">&#8592; Back</button><button class="btn primary" onclick="commGoTo(3)">Preview &amp; Print &#8594;</button></div>
+</div>
+
+<!-- C3: Communication track - Preview & Print -->
+<div class="step" id="c3">
+  <div class="step-label">Step 3 of 3</div>
+  <div class="step-title">Preview &amp; Print / 预览并列印 / Vista Previa e Imprimir</div>
+  <div id="comm-preview-area" style="border:1px solid #ddd;border-radius:8px;padding:18px;background:#fafafa;margin-bottom:14px;font-size:12.5px"></div>
+  <p style="font-size:11px;color:#888;margin-bottom:14px">After printing, submit to HR for filing in the employee's Personnel Record. / 列印后提交人事部归档于员工人事档案。/ Después de imprimir, envíe a RRHH para archivar en el expediente personal.</p>
+  <div class="btn-row">
+    <button class="btn" onclick="commGoTo(2)">&#8592; Back</button>
+    <button class="btn success" onclick="safePrint()">&#128424; Print</button>
+  </div>
+</div>
+
+</div></div>
+<div id="print-area"></div>
+
+<script>
+const LOGO_DATA_URI="data:image/png;base64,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";
+const ENDORSE_SIGNERS=[
+  {id:'dmgr',en:'Direct Manager Signature',zh:'直属主管签名',es:'Firma del Gerente Directo'},
+  {id:'smgr',en:'Store Manager Signature',zh:'门店经理签名',es:'Firma del Gerente de Tienda'},
+  {id:'witness',en:'Witness Signature',zh:'见证人签名',es:'Firma del Testigo',note:'Can be an admin assistant or HR staff member / 可以是行政助理或人事人员 / Puede ser un asistente administrativo o personal de RRHH'}
+];
+const EMP_SIGNER={id:'emp',en:"Employee Signature",zh:'员工签名',es:'Firma del empleado'};
+const COMM_SIGNERS=[
+  {id:'cemp',en:"Employee's Signature",zh:'员工签名',es:'Firma del Empleado'},
+  {id:'cmgr',en:"Manager's Signature",zh:'主管签名',es:'Firma del Gerente'},
+  {id:'chr',en:"HR's Signature",zh:'人事签名',es:'Firma de RRHH'}
+];
+const COMM_TOPICS=[
+  {en:'Attendance / Punctuality',zh:'出勤 / 准时',es:'Asistencia / Puntualidad'},
+  {en:'Performance Expectations',zh:'工作表现期望',es:'Expectativas de desempeño'},
+  {en:'Attitude / Professionalism',zh:'工作态度 / 职业素养',es:'Actitud / Profesionalismo'},
+  {en:'Goal Setting / Follow-up',zh:'目标设定 / 跟进',es:'Establecimiento de metas / Seguimiento'},
+  {en:'Policy / Procedure Reminder',zh:'政策 / 流程提醒',es:'Recordatorio de política o procedimiento'},
+  {en:'Customer Service',zh:'顾客服务',es:'Servicio al cliente'},
+  {en:'Teamwork / Collaboration',zh:'团队合作',es:'Trabajo en equipo'},
+  {en:'Safety Reminder',zh:'安全提醒',es:'Recordatorio de seguridad'},
+  {en:'Career Development',zh:'职业发展',es:'Desarrollo profesional'},
+  {en:'Other',zh:'其他',es:'Otro'}
+];
+const NM_ITEMS=[
+  {id:'abs',en:'Absenteeism and Tardiness',zh:'迟到 / 早退 / 旷工',es:'Ausentismo y tardanza'},
+  {id:'food',en:'Breach of food safety procedures',zh:'违反食品安全操作规范',es:'Incumplimiento de normas de seguridad alimentaria'},
+  {id:'fight',en:'Quarrel / fight / use violence',zh:'与员工口角 / 打架 / 暴力',es:'Riña / pelea / uso de violencia'},
+  {id:'damage',en:'Damage or steal company property',zh:'破坏或侵吞公司财物',es:'Dañar o robar propiedad de la empresa'},
+  {id:'perf',en:'Unsatisfactory performance / poor working attitude',zh:'消极怠工 / 工作不达标',es:'Desempeño insatisfactorio / mala actitud laboral'},
+  {id:'false',en:'False declaration',zh:'虚报、谎报信息',es:'Declaración falsa'},
+  {id:'instr',en:"Fail to follow superior's instructions",zh:'违反上级的指示',es:'No seguir las instrucciones del superior'},
+  {id:'crime',en:'Involved in criminal cases',zh:'涉及犯罪事件',es:'Involucrado en casos penales'},
+  {id:'rep',en:"Damage company's reputation",zh:'破坏公司名誉',es:'Dañar la reputación de la empresa'},
+  {id:'conf',en:'Breach of confidentiality policy',zh:'违反公司保密协议',es:'Incumplimiento de la política de confidencialidad'},
+  {id:'policy',en:'Breach of other company policies',zh:'违反公司其余规章制度',es:'Incumplimiento de otras políticas de la empresa'},
+  {id:'others',en:'Others, please specify below',zh:'其他，请解释',es:'Otros, especifique a continuación'}
+];
+// Handbook cross-reference map. Sources:
+// CA = 2026 California Employee Handbook (Effective 04/28/2026)
+// MS = 2026 HDL Multi-State Employee Handbook (V. 03/25/2026)
+const POLICY_REFS={
+  abs:{note:'Unexcused absence, tardiness, or "no call/no show" may result in discipline up to and including termination.',
+    ca:[{sec:'Absenteeism and Tardiness',page:48}], ms:[{sec:'Absenteeism and Tardiness',page:27}]},
+  food:{ca:[], ms:[]},
+  fight:{note:'Zero-tolerance policy for violent acts, threats of violence, or fighting of any kind, regardless of where it occurs.',
+    ca:[{sec:'Workplace Violence Policy',page:57}], ms:[{sec:'Workplace Violence Policy',page:33}]},
+  damage:{note:'Deliberate or careless property damage, and theft or misappropriation of money/property, may result in immediate termination and referral to law enforcement.',
+    ca:[{sec:'Damage to Property',page:51},{sec:'Theft',page:56}], ms:[{sec:'Damage to Property',page:29},{sec:'Theft',page:33}]},
+  perf:{note:'Consistent failure to perform at a satisfactory level, or to follow reasonable job-related instructions, may result in discipline up to termination.',
+    ca:[{sec:'Poor Performance',page:54}], ms:[{sec:'Poor Performance',page:32}]},
+  false:{note:'Providing false, dishonest, or misleading information on any Company record or to another person may result in immediate termination.',
+    ca:[{sec:'Fraud, Dishonesty, and False Statements',page:51}], ms:[{sec:'Fraud, Dishonesty, and False Statements',page:29}]},
+  instr:{note:'Failure to follow reasonable job-related instructions from a supervisor is addressed under the Poor Performance policy.',
+    ca:[{sec:'Poor Performance',page:54}], ms:[{sec:'Poor Performance',page:32}]},
+  crime:{note:'Illegal activity on duty, on Company property, or off-duty that reflects on the Company may result in discipline up to termination.',
+    ca:[{sec:'Illegal Activity',page:51}], ms:[{sec:'Illegal Activity',page:30}]},
+  rep:{note:'Conduct that harms the Company\'s reputation or ethical standing with customers/the community is addressed here.',
+    ca:[{sec:'Ethical Business Practices',page:51}], ms:[{sec:'Illegal Activity',page:30}]},
+  conf:{note:'Unauthorized use, disclosure, or removal of Trade Secrets/Confidential Information is prohibited.',
+    ca:[{sec:"Protection of the Company's Trade Secrets and Confidential Information",page:69}], ms:[{sec:"Protection of the Company's Trade Secrets and Confidential Information",page:44}]},
+  policy:{note:'General catch-all: violation of any policy in the handbook may lead to discipline up to and including termination.',
+    ca:[{sec:'What We Expect of You',page:48}], ms:[{sec:'What We Expect of You',page:27}]},
+  others:{ca:[], ms:[]}
+};
+const canvases={};
+let endorseSigsBuilt=false, empSigBuilt=false, commSigsBuilt=false, commTopicCount=0;
+
+function v(id){return(document.getElementById(id)||{}).value||'';}
+function rad(name){const r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:'';}
+
+function currentJurisdiction(){
+  const sel=document.getElementById('outlet');
+  const opt=sel.selectedOptions[0];
+  if(!opt||!opt.parentElement||opt.parentElement.tagName!=='OPTGROUP') return null;
+  return opt.parentElement.label==='California'?'ca':'ms';
+}
+
+function buildNmGroup(){
+  const box=document.getElementById('nm-group');
+  NM_ITEMS.forEach(it=>{
+    const lbl=document.createElement('label');
+    lbl.className='chk-lbl';
+    lbl.innerHTML='<input type="checkbox" id="nm-'+it.id+'" onchange="'+(it.id==='others'?'toggleNmOther();':'')+'renderPolicyRefs()"> '+it.en+'<br><span style="font-size:10px;color:#888">'+it.zh+' / '+it.es+'</span>';
+    box.appendChild(lbl);
+  });
+}
+function toggleNmOther(){
+  document.getElementById('reveal-nm-other').classList.toggle('on', document.getElementById('nm-others').checked);
+}
+function nmSelected(){
+  return NM_ITEMS.filter(it=>document.getElementById('nm-'+it.id).checked);
+}
+function renderPolicyRefs(){
+  const box=document.getElementById('policy-ref-box');
+  if(!box) return;
+  const jur=currentJurisdiction();
+  const sel=nmSelected().filter(it=>{
+    const ref=POLICY_REFS[it.id];
+    return ref && ((ref.ca&&ref.ca.length)||(ref.ms&&ref.ms.length));
+  });
+  if(!sel.length){ box.style.display='none'; box.innerHTML=''; return; }
+  box.style.display='block';
+  const jurLabel=jur==='ca'?'California Handbook (Eff. 04/28/2026)':jur==='ms'?'Multi-State Handbook (V. 03/25/2026)':'select a store above to match the applicable handbook';
+  let html='<div style="font-weight:bold;font-size:12px;color:#1F3864;margin-bottom:8px">\uD83D\uDCD6 Employee Handbook Reference \u2014 '+jurLabel+'</div>';
+  sel.forEach(it=>{
+    const ref=POLICY_REFS[it.id];
+    html+='<div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #e3e3e3">';
+    html+='<div style="font-size:12px;font-weight:bold;color:#333">'+it.en+'</div>';
+    if(ref.note) html+='<div style="font-size:11.5px;color:#555;margin:4px 0">'+ref.note+'</div>';
+    const showCA=jur==='ca'||!jur, showMS=jur==='ms'||!jur;
+    let any=false;
+    if(showCA&&ref.ca.length){any=true;html+=ref.ca.map(r=>'<div style="font-size:11px;color:#1F3864">\uD83D\uDD16 '+r.sec+' \u2014 p.'+r.page+(jur?'':' (CA Handbook)')+'</div>').join('');}
+    if(showMS&&ref.ms.length){any=true;html+=ref.ms.map(r=>'<div style="font-size:11px;color:'+(jur?'#1F3864':'#777')+'">\uD83D\uDD16 '+r.sec+' \u2014 p.'+r.page+(jur?'':' (Multi-State Handbook)')+'</div>').join('');}
+    html+='</div>';
+  });
+  html+='<div style="font-size:10px;color:#999;font-style:italic">For reference only \u2014 always confirm against the current handbook version and consult HR/Legal before finalizing disciplinary action.</div>';
+  box.innerHTML=html;
+}
+function policyRefsText(){
+  const jur=currentJurisdiction();
+  const sel=nmSelected();
+  const withRefs=sel.map(it=>{
+    const ref=POLICY_REFS[it.id];
+    if(!ref) return null;
+    const arr = jur==='ca'?ref.ca : jur==='ms'?ref.ms : (ref.ca.length?ref.ca:ref.ms);
+    const jl = jur==='ca'?'CA':jur==='ms'?'MS':(ref.ca.length?'CA':'MS');
+    if(!arr.length) return null;
+    return it.en+' \u2014 '+arr.map(r=>r.sec+' p.'+r.page).join('; ')+' ['+jl+']';
+  }).filter(Boolean);
+  return withRefs.length?withRefs.join('<br>'):'—';
+}
+
+const WARN_TOTAL=6, COMM_TOTAL=3;
+function updateProg(n,total){
+  const p=document.getElementById('prog');
+  if(!n){ p.innerHTML=''; p.style.visibility='hidden'; return; }
+  p.style.visibility='visible';
+  p.innerHTML=Array.from({length:total},(_,i)=>'<div class="prog-dot '+(i+1<n?'done':i+1===n?'active':'')+'"></div>').join('');
+}
+function safePrint(){
+  // Guard against printing before the Noto Sans SC (Chinese) webfont has
+  // finished downloading — otherwise Chinese text can render blank.
+  if(document.fonts && document.fonts.ready){
+    document.fonts.load('700 14px "Noto Sans SC"');
+    document.fonts.load('400 14px "Noto Sans SC"');
+    document.fonts.ready.then(()=>window.print());
+  } else {
+    window.print();
+  }
+}
+function startTrack(){
+  const t=rad('track');
+  if(!t){ alert('Please select a record type / 请先选择一种记录类型 / Seleccione un tipo de registro'); return; }
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  if(t==='comm'){ document.getElementById('c1').classList.add('active'); updateProg(1,COMM_TOTAL); }
+  else { document.getElementById('s1').classList.add('active'); updateProg(1,WARN_TOTAL); }
+  window.scrollTo(0,0);
+}
+function backToStep0(){
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s0').classList.add('active');
+  updateProg(0,0);
+  window.scrollTo(0,0);
+}
+function goTo(n){
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  updateProg(n,WARN_TOTAL);
+  if(n===2) renderPolicyRefs();
+  if(n===4&&!endorseSigsBuilt){buildSigFields('sig-fields-endorse',ENDORSE_SIGNERS);endorseSigsBuilt=true;}
+  if(n===5&&!empSigBuilt){buildSigFields('sig-fields-emp',[EMP_SIGNER]);empSigBuilt=true;}
+  if(n===6) buildPreview();
+  window.scrollTo(0,0);
+}
+function commGoTo(n){
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById('c'+n).classList.add('active');
+  updateProg(n,COMM_TOTAL);
+  if(n===2&&!commSigsBuilt){ buildSigFields('sig-fields-comm', COMM_SIGNERS); commSigsBuilt=true; }
+  if(n===3) buildCommPreview();
+  window.scrollTo(0,0);
+}
+function addCommTopicPoint(){
+  commTopicCount++;
+  const n=commTopicCount;
+  const box=document.getElementById('comm-topics');
+  const topicOpts='<option value="">— Select / 请选择 / Seleccione —</option>'+COMM_TOPICS.map(t=>'<option value="'+t.en+'">'+t.en+' / '+t.zh+'</option>').join('');
+  const row=document.createElement('div');
+  row.style.cssText='display:flex;gap:8px;align-items:center;margin-bottom:8px';
+  row.innerHTML='<span style="font-weight:bold;color:#1F3864;min-width:18px">'+n+'.</span>'+
+    '<select class="comm-topic-item" style="flex:1">'+topicOpts+'</select>';
+  box.appendChild(row);
+}
+function getCommTopics(){
+  return [...document.querySelectorAll('.comm-topic-item')].map(s=>s.value).filter(v=>v.trim()!=='');
+}
+function commTopicsText(){
+  const items=getCommTopics();
+  return items.length ? items.map((t,i)=>(i+1)+'. '+t).join('<br>') : '—';
+}
+function commTopicsPlain(){
+  const items=getCommTopics();
+  return items.length ? items.map((t,i)=>(i+1)+'. '+t).join('\n') : '—';
+}
+
+function refreshAction(){
+  const a=rad('action');
+  document.getElementById('reveal-warning').classList.toggle('on', a==='warning');
+  document.getElementById('reveal-suspension').classList.toggle('on', a==='suspension');
+  document.getElementById('reveal-action-other').classList.toggle('on', a==='other');
+  document.getElementById('reveal-dismissal').classList.toggle('on', a==='dismissal');
+}
+function toggleOutletCustom(){
+  document.getElementById('outlet-custom').style.display=document.getElementById('outlet').value==='__other__'?'block':'none';
+  renderPolicyRefs();
+}
+function togglePositionCustom(){
+  document.getElementById('position-custom').style.display=document.getElementById('position').value==='__other__'?'block':'none';
+}
+function outletVal(){
+  const s=document.getElementById('outlet');
+  return s.value==='__other__'?(v('outlet-custom')||'—'):(s.value||'—');
+}
+function positionVal(){
+  const s=document.getElementById('position');
+  return s.value==='__other__'?(v('position-custom')||'—'):(s.value||'—');
+}
+function toggleCommOutletCustom(){
+  document.getElementById('comm-outlet-custom').style.display=document.getElementById('comm-outlet').value==='__other__'?'block':'none';
+}
+function commOutletVal(){
+  const s=document.getElementById('comm-outlet');
+  return s.value==='__other__'?(v('comm-outlet-custom')||'—'):(s.value||'—');
+}
+
+function buildSigFields(containerId, signers){
+  const box=document.getElementById(containerId);
+  signers.forEach(s=>{
+    const wrap=document.createElement('div');wrap.style.marginBottom='20px';
+    wrap.innerHTML='<div class="q-label" style="margin-bottom:6px">'+s.en+' <span style="font-weight:normal;font-size:11px;color:#888">'+s.zh+' / '+s.es+'</span></div>'+
+      (s.note?'<div style="font-size:10.5px;color:#999;margin-bottom:8px;font-style:italic">'+s.note+'</div>':'')+
+      '<div class="sig-wrap"><canvas class="sig" id="sig-'+s.id+'" height="80"></canvas>'+
+      '<div class="sig-footer no-print"><span id="sig-status-'+s.id+'">Draw signature here / 请在此签名 / Firme aquí</span><button onclick="clearSig(\''+s.id+'\')">Clear</button></div></div>'+
+      '<div class="row2" style="margin-top:8px">'+
+      '<div><label style="font-size:11px;color:#777">Print Name / 打印姓名 / Nombre</label><input type="text" id="pn-'+s.id+'" placeholder="Full name"></div>'+
+      '<div><label style="font-size:11px;color:#777">Date / 日期 / Fecha</label><input type="date" id="dt-'+s.id+'"></div>'+
+      '</div>';
+    box.appendChild(wrap);initCanvas(s.id);
+  });
+}
+function initCanvas(id){
+  const c=document.getElementById('sig-'+id);if(!c)return;
+  const ctx=c.getContext('2d');const r=window.devicePixelRatio||1;
+  c.width=c.offsetWidth*r;c.height=80*r;ctx.scale(r,r);
+  ctx.strokeStyle='#111';ctx.lineWidth=1.8;ctx.lineCap='round';ctx.lineJoin='round';
+  canvases[id]={c,ctx,down:false,has:false};
+  function pt(e){const b=c.getBoundingClientRect();const src=e.touches?e.touches[0]:e;return{x:src.clientX-b.left,y:src.clientY-b.top};}
+  function dn(e){e.preventDefault();const p=pt(e);canvases[id].down=true;ctx.beginPath();ctx.moveTo(p.x,p.y);}
+  function mv(e){e.preventDefault();if(!canvases[id].down)return;const p=pt(e);ctx.lineTo(p.x,p.y);ctx.stroke();canvases[id].has=true;const st=document.getElementById('sig-status-'+id);if(st)st.textContent='Signed / 已签名 / Firmado';}
+  function up(e){e.preventDefault();canvases[id].down=false;}
+  c.addEventListener('mousedown',dn);c.addEventListener('mousemove',mv);c.addEventListener('mouseup',up);c.addEventListener('mouseleave',up);
+  c.addEventListener('touchstart',dn,{passive:false});c.addEventListener('touchmove',mv,{passive:false});c.addEventListener('touchend',up,{passive:false});
+}
+function clearSig(id){
+  const {c,ctx}=canvases[id];const r=window.devicePixelRatio||1;
+  ctx.clearRect(0,0,c.width/r,c.height/r);canvases[id].has=false;
+  const st=document.getElementById('sig-status-'+id);if(st)st.textContent='Draw signature here / 请在此签名 / Firme aquí';
+}
+function sigUrl(id){return canvases[id]&&canvases[id].has?canvases[id].c.toDataURL():'';}
+
+function actionLabel(){
+  const a=rad('action');
+  if(a==='warning') return 'Warning No. '+(v('warning-no')||'—')+' / 第'+(v('warning-no')||'—')+'次警告 / Advertencia No. '+(v('warning-no')||'—')+' — '+(rad('warn-type')||'—');
+  if(a==='suspension') return 'Suspension / 降级 / 停职 / Suspensión — '+(v('suspension-days')||'—')+' Days / 天 / Días';
+  if(a==='other') return 'Other / 其余 / Otra acción — '+(v('action-other-text')||'—');
+  if(a==='dismissal') return 'Dismissal / 开除 / Despido — Effective '+(v('dismissal-date')||'—');
+  return '—';
+}
+function misconductTypesLabel(){
+  const sel=nmSelected();
+  if(!sel.length) return '—';
+  return sel.map(it=>it.id==='others'?('Others: '+(v('nm-other-text')||'—')):it.en).join(' / ');
+}
+
+function trow(lbl_en,lbl_zh,lbl_es,val){
+  return '<tr><td class="ptd-lbl">'+lbl_en+'<br><span style="font-weight:normal;font-size:9px;color:#555">'+lbl_zh+' / '+lbl_es+'</span></td><td>'+(val||'—')+'</td></tr>';
+}
+function thead(label){return '<tr><th colspan="2">'+label+'</th></tr>';}
+function sigRow(s){
+  const url=sigUrl(s.id);
+  return '<tr><td class="ptd-lbl">'+s.en+'<br><span style="font-weight:normal;font-size:9px;color:#555">'+s.zh+' / '+s.es+'</span></td><td>'+
+    (url?'<img src="'+url+'" style="max-height:45px;display:block;border-bottom:1px solid #333;margin-bottom:3px">':'<div style="height:45px;border-bottom:1px solid #999;margin-bottom:3px"></div>')+
+    '<span style="font-size:10px;color:#555">'+(v('pn-'+s.id)||'—')+' &nbsp;|&nbsp; '+(v('dt-'+s.id)||'—')+'</span></td></tr>';
+}
+function toggleHRRefusal(){
+  const checked=document.getElementById('hr-emp-refused').checked;
+  document.getElementById('reveal-hr-refusal-notes').classList.toggle('on', checked);
+  buildPreview();
+}
+function empRefused(){
+  const el=document.getElementById('hr-emp-refused');
+  return !!(el && el.checked);
+}
+function empSigSection(){
+  if(empRefused()){
+    const note=v('hr-refusal-notes');
+    return trow('Employee Signature Status','员工签署状态','Estado de la firma',
+      'Employee Refused to Sign / 员工拒绝签署 / El empleado se negó a firmar'+(note?(' — '+note):'')+' (refusal witnessed per Section D)');
+  }
+  return sigRow(EMP_SIGNER);
+}
+
+function buildPreview(){
+  const today=new Date().toLocaleDateString('en-US');
+  let html='<p style="font-size:11px;color:#999;margin-bottom:14px">Preview &#183; '+today+' &#183; Haidilao Hot Pot &#8212; Employee Corrective Action Notice</p>';
+
+  html+='<table style="width:100%;border-collapse:collapse;margin-bottom:10px">'+
+    thead('Section A &nbsp;&#183;&nbsp; Employee Information / 员工信息 / Información del Empleado')+
+    trow('Store / Location','门店','Tienda/Ubicación',outletVal())+
+    trow('Date','日期','Fecha',v('notice-date'))+
+    trow('Full Name','员工姓名','Nombre completo',v('empname'))+
+    trow('Employee No.','员工编号','No. de empleado',v('empno'))+
+    trow('Position','职位','Puesto',positionVal())+
+    trow('Supervisor','主管','Supervisor',v('supervisor'))+
+    '</table>';
+
+  html+='<table style="width:100%;border-collapse:collapse;margin-bottom:10px">'+
+    thead('Section B &nbsp;&#183;&nbsp; Nature of the Issue / 问题性质 / Naturaleza del Problema')+
+    trow('Type of Issue','问题类型','Tipo de problema',misconductTypesLabel())+
+    trow('Handbook Reference','手册对照条款','Referencia del manual',policyRefsText())+
+    trow('Description of Facts','事实具体描述','Descripción de los hechos',(v('misconduct-desc')||'—').replace(/\\n/g,'<br>'))+
+    '</table>';
+
+  html+='<table style="width:100%;border-collapse:collapse;margin-bottom:10px">'+
+    thead('Section C &nbsp;&#183;&nbsp; Disciplinary Action Taken / 惩罚处理决定 / Acción Disciplinaria Tomada')+
+    trow('Action Taken','处理决定','Acción tomada',actionLabel())+
+    '</table>';
+
+  html+='<table style="width:100%;border-collapse:collapse;margin-bottom:10px">'+
+    thead('Section D &nbsp;&#183;&nbsp; Investigation and Endorsement / 经理调查及审核 / Investigación y Aprobación')+
+    ENDORSE_SIGNERS.map(sigRow).join('')+
+    '</table>';
+
+  html+='<table style="width:100%;border-collapse:collapse;margin-bottom:10px">'+
+    thead('Section E &nbsp;&#183;&nbsp; Acknowledgement / 员工确认 / Reconocimiento')+
+    trow('Additional Comments','其余意见','Comentarios adicionales',(v('emp-comments')||'—').replace(/\\n/g,'<br>'))+
+    empSigSection()+
+    '</table>';
+
+  html+='<table style="width:100%;border-collapse:collapse;margin-bottom:4px">'+
+    thead('Section F &nbsp;&#183;&nbsp; HR Use Only / 人力资源专用 / Uso Exclusivo de RRHH')+
+    trow('Filed to Personnel Record','已归档人事档案','Archivado en el expediente','&#9744; Yes / 是 / Si &nbsp; &#9744; No')+
+    trow('Filed Date','归档日期','Fecha de archivo','')+
+    trow('Processed by','处理人','Procesado por','')+
+    '</table>';
+
+  html+='<p class="pfoot">* In the event of any discrepancy between the English, Chinese, and Spanish versions of this document, the English version shall prevail. / 注：如本文件之英文、中文与西班牙文版本有任何差异，均以英文版本为准。/ Nota: En caso de discrepancia, prevalecerá la versión en inglés.</p>'+
+    '<p class="pfoot2">Version 1.0 &nbsp;|&nbsp; HDL Management USA Corporation &nbsp;|&nbsp; Human Resources Department</p>';
+
+  document.getElementById('preview-area').innerHTML=html;
+  document.getElementById('print-area').innerHTML='<div style="padding:10px 16px">'+
+    '<img src="'+LOGO_DATA_URI+'" alt="Haidilao" style="height:40px;display:block;margin:0 auto 6px">'+
+    '<p style="text-align:center;font-weight:bold;font-size:13px;margin-bottom:2px">Employee Corrective Action Notice / 员工纠正行动通知 / Aviso de Acción Correctiva del Empleado</p>'+
+    '<p style="text-align:center;font-size:9px;color:#c00;margin-bottom:12px">English is the governing language. / 英文为主要语言。/ El inglés es el idioma oficial.</p>'+
+    html+'</div>';
+}
+
+function buildCommPreview(){
+  const today=new Date().toLocaleDateString('en-US');
+  let html='<p style="font-size:11px;color:#999;margin-bottom:14px">Preview &#183; '+today+' &#183; Haidilao Hot Pot &#8212; Employee Communication Record</p>';
+
+  html+='<table style="width:100%;border-collapse:collapse;margin-bottom:10px">'+
+    thead('Meeting Info / 会议信息 / Información de la Reunión')+
+    trow('Store Name','门店名称','Nombre de la Tienda',commOutletVal())+
+    trow('Date / Time','日期/时间','Fecha/Hora',(v('comm-date')||'—')+' '+(v('comm-time')||''))+
+    trow('Meeting Topic(s)','会议主题','Tema(s) de la Reunión',commTopicsText())+
+    trow('Description','会议内容说明','Descripción',(v('comm-topic-desc')||'—').replace(/\n/g,'<br>'))+
+    trow('Employee Name','员工姓名','Nombre del Empleado',v('comm-empname'))+
+    trow('Manager Name','主管姓名','Nombre del Gerente',v('comm-mgrname'))+
+    '</table>';
+
+  html+='<table style="width:100%;border-collapse:collapse;margin-bottom:4px">'+
+    thead('Signatures / 签名 / Firmas')+
+    COMM_SIGNERS.map(sigRow).join('')+
+    '</table>';
+
+  html+='<p class="pfoot2">Version 1.0 &nbsp;|&nbsp; HDL Management USA Corporation &nbsp;|&nbsp; Human Resources Department</p>';
+
+  document.getElementById('comm-preview-area').innerHTML=html;
+  document.getElementById('print-area').innerHTML='<div style="padding:10px 16px">'+
+    '<img src="'+LOGO_DATA_URI+'" alt="Haidilao" style="height:40px;display:block;margin:0 auto 6px">'+
+    '<p style="text-align:center;font-weight:bold;font-size:13px;margin-bottom:2px">Employee Communication Record / 员工沟通会议记录 / Registro de Comunicación del Empleado</p>'+
+    html+'</div>';
+}
+
+if(document.fonts){ document.fonts.load('700 14px "Noto Sans SC"'); document.fonts.load('400 14px "Noto Sans SC"'); }
+updateProg(0,0);
+buildNmGroup();
+addCommTopicPoint();
+
+function downloadPDF(){
+  const {jsPDF} = window.jspdf;
+  const doc = new jsPDF({orientation:'portrait', unit:'mm', format:'letter'});
+
+  const BLUE='#1F3864', LBLUE='#EBF0FA';
+  const PW=215.9, MX=12, CW=PW-MX*2;
+  let y=12;
+  const font='helvetica';
+
+  doc.setFont(font,'bold').setFontSize(14).setTextColor(BLUE);
+  doc.text('Haidilao Hot Pot', PW/2, y, {align:'center'}); y+=6;
+  doc.setFontSize(10).setFont(font,'normal').setTextColor('#555');
+  doc.text('Employee Corrective Action Notice / \u5458\u5de5\u7ea0\u6b63\u884c\u52a8\u901a\u77e5 / Aviso de Acci\u00f3n Correctiva del Empleado', PW/2, y, {align:'center'}); y+=4;
+  doc.setFontSize(7.5).setTextColor('#c00');
+  doc.text('English is the governing language. / \u82f1\u6587\u4e3a\u4e3b\u8981\u8bed\u8a00\u3002/ El ingl\u00e9s es el idioma oficial.', PW/2, y, {align:'center'}); y+=6;
+
+  function secHdr(title){
+    doc.setFillColor(BLUE);
+    doc.rect(MX, y, CW, 6, 'F');
+    doc.setFont(font,'bold').setFontSize(8).setTextColor('#ffffff');
+    doc.text(title, MX+2, y+4); y+=6;
+  }
+  function dataRow(label, value, shade){
+    const LW=55, VW=CW-LW;
+    const labelLines = doc.splitTextToSize(label||'', LW-3);
+    const valueLines = doc.splitTextToSize(value||'\u2014', VW-3);
+    const lineH=4, lines=Math.max(labelLines.length,valueLines.length);
+    const rowH=Math.max(lines*lineH+3, 7);
+    if(y+rowH>270){doc.addPage();y=12;}
+    if(shade) doc.setFillColor(LBLUE); else doc.setFillColor('#ffffff');
+    doc.rect(MX, y, LW, rowH, 'F');
+    doc.rect(MX+LW, y, VW, rowH, 'F');
+    doc.setDrawColor('#bbbbbb');
+    doc.rect(MX, y, CW, rowH, 'S');
+    doc.line(MX+LW, y, MX+LW, y+rowH);
+    doc.setFont(font,'bold').setFontSize(7.5).setTextColor(BLUE);
+    doc.text(labelLines, MX+2, y+4);
+    doc.setFont(font,'normal').setTextColor('#1a1a1a');
+    doc.text(valueLines, MX+LW+2, y+4);
+    y+=rowH;
+  }
+  function gap(h=3){y+=h;}
+  function sigBlock(s){
+    const SIG_W=80, SIG_H=18, LW=55;
+    if(y+SIG_H+10>270){doc.addPage();y=12;}
+    doc.setFillColor(LBLUE);doc.rect(MX,y,LW,SIG_H+8,'F');
+    doc.rect(MX+LW,y,CW-LW,SIG_H+8,'F');
+    doc.setDrawColor('#bbbbbb');
+    doc.rect(MX,y,CW,SIG_H+8,'S');
+    doc.line(MX+LW,y,MX+LW,y+SIG_H+8);
+    doc.setFont(font,'bold').setFontSize(7.5).setTextColor(BLUE);
+    doc.text(s.en, MX+2, y+4);
+    const url=sigUrl(s.id);
+    if(url){
+      try{doc.addImage(url,'PNG',MX+LW+2,y+1,SIG_W,SIG_H);}catch(e){}
+    } else {
+      doc.setDrawColor('#999');doc.line(MX+LW+2,y+SIG_H-1,MX+LW+SIG_W+2,y+SIG_H-1);
+    }
+    doc.setFont(font,'normal').setFontSize(7).setTextColor('#555');
+    doc.text((v('pn-'+s.id)||'\u2014')+' | '+(v('dt-'+s.id)||'\u2014'), MX+LW+2, y+SIG_H+5);
+    y+=SIG_H+8;
+  }
+
+  secHdr('Section A  Employee Information / \u5458\u5de5\u4fe1\u606f / Informaci\u00f3n del Empleado');
+  dataRow('Store / Location / \u95e8\u5e97', outletVal(), true);
+  dataRow('Date / \u65e5\u671f', v('notice-date'), false);
+  dataRow('Full Name / \u59d3\u540d', v('empname'), true);
+  dataRow('Employee No. / \u7f16\u53f7', v('empno'), false);
+  dataRow('Position / \u804c\u4f4d', positionVal(), true);
+  dataRow('Supervisor / \u4e3b\u7ba1', v('supervisor'), false);
+  gap();
+
+  secHdr('Section B  Nature of the Issue / \u95ee\u9898\u6027\u8d28 / Naturaleza del Problema');
+  dataRow('Type of Issue / \u95ee\u9898\u7c7b\u578b', misconductTypesLabel(), true);
+  dataRow('Handbook Reference / \u624b\u518c\u5bf9\u7167\u6761\u6b3e', policyRefsText().replace(/<br>/g,' | '), false);
+  dataRow('Description of Facts / \u4e8b\u5b9e\u63cf\u8ff0', v('misconduct-desc'), true);
+  gap();
+
+  secHdr('Section C  Disciplinary Action Taken / \u60e9\u7f5a\u5904\u7406\u51b3\u5b9a / Acci\u00f3n Disciplinaria Tomada');
+  dataRow('Action Taken / \u5904\u7406\u51b3\u5b9a', actionLabel(), true);
+  gap();
+
+  secHdr('Section D  Investigation and Endorsement / \u7ecf\u7406\u8c03\u67e5\u53ca\u5ba1\u6838 / Investigaci\u00f3n y Aprobaci\u00f3n');
+  ENDORSE_SIGNERS.forEach(sigBlock);
+  gap();
+
+  secHdr('Section E  Acknowledgement / \u5458\u5de5\u786e\u8ba4 / Reconocimiento');
+  dataRow('Additional Comments / \u5176\u4f59\u610f\u89c1', v('emp-comments'), true);
+  if(empRefused()){
+    const note=v('hr-refusal-notes');
+    dataRow('Employee Signature Status / \u5458\u5de5\u7b7e\u7f72\u72b6\u6001', 'Refused to Sign / \u62d2\u7edd\u7b7e\u7f72'+(note?(' \u2014 '+note):'')+' (witnessed per Section D)', false);
+  } else {
+    sigBlock(EMP_SIGNER);
+  }
+  gap();
+
+  secHdr('Section F  HR Use Only / \u4eba\u529b\u8d44\u6e90\u4e13\u7528 / Uso Exclusivo de RRHH');
+  dataRow('Filed to Personnel Record / \u5df2\u5f52\u6863\u4eba\u4e8b\u6863\u6848', '\u25a1 Yes / \u662f / Si   \u25a1 No', true);
+  dataRow('Filed Date / \u5f52\u6863\u65e5\u671f', '', false);
+  dataRow('Processed by / \u5904\u7406\u4eba', '', true);
+  gap(4);
+
+  doc.setFont(font,'normal').setFontSize(7).setTextColor('#c00');
+  doc.text('* In the event of any discrepancy between the English, Chinese, and Spanish versions of this document, the English version shall prevail.', MX, y, {maxWidth:CW}); y+=4;
+  doc.setTextColor('#555');
+  doc.text('* Submit to HR for filing in the employee personnel record upon completion.', MX, y, {maxWidth:CW}); y+=4;
+  doc.text('Version 1.0  |  HDL Management USA Corporation  |  Human Resources Department', PW-MX, y, {align:'right'});
+
+  const empName=v('empname')||'Employee';
+  const noticeDate=v('notice-date')||new Date().toISOString().split('T')[0];
+  doc.save('CorrectiveActionNotice_'+empName.replace(/\s+/g,'_')+'_'+noticeDate+'.pdf');
+}
+
+function commDownloadPDF(){
+  const {jsPDF} = window.jspdf;
+  const doc = new jsPDF({orientation:'portrait', unit:'mm', format:'letter'});
+  const BLUE='#1F3864', LBLUE='#EBF0FA';
+  const PW=215.9, MX=12, CW=PW-MX*2;
+  let y=12;
+  const font='helvetica';
+
+  doc.setFont(font,'bold').setFontSize(14).setTextColor(BLUE);
+  doc.text('Haidilao Hot Pot', PW/2, y, {align:'center'}); y+=6;
+  doc.setFontSize(10).setFont(font,'normal').setTextColor('#555');
+  doc.text('Employee Communication Record / \u5458\u5de5\u6c9f\u901a\u4f1a\u8bae\u8bb0\u5f55 / Registro de Comunicaci\u00f3n del Empleado', PW/2, y, {align:'center'}); y+=8;
+
+  function secHdr(title){
+    doc.setFillColor(BLUE);
+    doc.rect(MX, y, CW, 6, 'F');
+    doc.setFont(font,'bold').setFontSize(8).setTextColor('#ffffff');
+    doc.text(title, MX+2, y+4); y+=6;
+  }
+  function dataRow(label, value, shade){
+    const LW=55, VW=CW-LW;
+    const labelLines = doc.splitTextToSize(label||'', LW-3);
+    const valueLines = doc.splitTextToSize(value||'\u2014', VW-3);
+    const lineH=4, lines=Math.max(labelLines.length,valueLines.length);
+    const rowH=Math.max(lines*lineH+3, 7);
+    if(y+rowH>270){doc.addPage();y=12;}
+    if(shade) doc.setFillColor(LBLUE); else doc.setFillColor('#ffffff');
+    doc.rect(MX, y, LW, rowH, 'F');
+    doc.rect(MX+LW, y, VW, rowH, 'F');
+    doc.setDrawColor('#bbbbbb');
+    doc.rect(MX, y, CW, rowH, 'S');
+    doc.line(MX+LW, y, MX+LW, y+rowH);
+    doc.setFont(font,'bold').setFontSize(7.5).setTextColor(BLUE);
+    doc.text(labelLines, MX+2, y+4);
+    doc.setFont(font,'normal').setTextColor('#1a1a1a');
+    doc.text(valueLines, MX+LW+2, y+4);
+    y+=rowH;
+  }
+  function gap(h=3){y+=h;}
+  function sigBlock(s){
+    const SIG_W=80, SIG_H=18, LW=55;
+    if(y+SIG_H+10>270){doc.addPage();y=12;}
+    doc.setFillColor(LBLUE);doc.rect(MX,y,LW,SIG_H+8,'F');
+    doc.rect(MX+LW,y,CW-LW,SIG_H+8,'F');
+    doc.setDrawColor('#bbbbbb');
+    doc.rect(MX,y,CW,SIG_H+8,'S');
+    doc.line(MX+LW,y,MX+LW,y+SIG_H+8);
+    doc.setFont(font,'bold').setFontSize(7.5).setTextColor(BLUE);
+    doc.text(s.en, MX+2, y+4);
+    const url=sigUrl(s.id);
+    if(url){
+      try{doc.addImage(url,'PNG',MX+LW+2,y+1,SIG_W,SIG_H);}catch(e){}
+    } else {
+      doc.setDrawColor('#999');doc.line(MX+LW+2,y+SIG_H-1,MX+LW+SIG_W+2,y+SIG_H-1);
+    }
+    doc.setFont(font,'normal').setFontSize(7).setTextColor('#555');
+    doc.text((v('pn-'+s.id)||'\u2014')+' | '+(v('dt-'+s.id)||'\u2014'), MX+LW+2, y+SIG_H+5);
+    y+=SIG_H+8;
+  }
+
+  secHdr('Meeting Info / \u4f1a\u8bae\u4fe1\u606f / Informaci\u00f3n de la Reuni\u00f3n');
+  dataRow('Store Name / \u95e8\u5e97\u540d\u79f0', commOutletVal(), true);
+  dataRow('Date / Time / \u65e5\u671f\u65f6\u95f4', (v('comm-date')||'\u2014')+' '+(v('comm-time')||''), false);
+  dataRow('Meeting Topic(s) / \u4f1a\u8bae\u4e3b\u9898', commTopicsPlain(), true);
+  dataRow('Description / \u4f1a\u8bae\u5185\u5bb9\u8bf4\u660e', v('comm-topic-desc'), false);
+  dataRow('Employee Name / \u5458\u5de5\u59d3\u540d', v('comm-empname'), true);
+  dataRow('Manager Name / \u4e3b\u7ba1\u59d3\u540d', v('comm-mgrname'), false);
+  gap();
+
+  secHdr('Signatures / \u7b7e\u540d / Firmas');
+  COMM_SIGNERS.forEach(sigBlock);
+  gap(4);
+
+  doc.setFont(font,'normal').setFontSize(7).setTextColor('#555');
+  doc.text('* Submit to HR for filing in the employee personnel record upon completion.', MX, y, {maxWidth:CW}); y+=4;
+  doc.text('Version 1.0  |  HDL Management USA Corporation  |  Human Resources Department', PW-MX, y, {align:'right'});
+
+  const empName=v('comm-empname')||'Employee';
+  const commDate=v('comm-date')||new Date().toISOString().split('T')[0];
+  doc.save('CommunicationRecord_'+empName.replace(/\s+/g,'_')+'_'+commDate+'.pdf');
+}
+</script>
+</body></html>
